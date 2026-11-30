@@ -8,12 +8,21 @@ export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const PINK = '#ff9acb', LAV = '#d7a7ff', PLUM = '#a75ce0';
 
+/* ---------- custom icons: :name: tokens in strings render as <i class="ico ico-name"> (see css/icons.css) ---------- */
+export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const icon = n => `<i class="ico ico-${n}" aria-hidden="true"></i>`;
+export const rich = s => esc(s).replace(/:([a-z]+):/g, (m, n) => (ICON_NAMES.has(n) ? icon(n) : m));
+const ICON_NAMES = new Set(('bow skull heart lheart sheart bat moon laptop book books plead game pen mute sound strawberry lock teacher trophy party cake onigiri star sun cloud idcard xray owl shh mouse camera ruler boom letter mail dance paw medal run grad birthday globe timer alarm keyboard').split(' '));
+
 const q = new URLSearchParams(location.search);
 /* ?reduce forces reduced-motion mode, ?nogl forces the CSS hero (handy for testing) */
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || q.has('reduce');
 export const noGL = q.has('nogl');
 export const fine = matchMedia('(pointer: fine)').matches;
-export const mobile = () => innerWidth < 750;
+/* cached: reading innerWidth inside the ticker can force a synchronous layout */
+let isMobile = innerWidth < 750;
+addEventListener('resize', () => { isMobile = innerWidth < 750; });
+export const mobile = () => isMobile;
 if (reduce) document.documentElement.classList.add('calm');
 
 /* ---------- tiny event bus ---------- */
@@ -75,14 +84,14 @@ if ('ResizeObserver' in window) {
 
 /* ---------- THE ticker: every per-frame effect registers here ---------- */
 const tasks = new Set();
-let raf = 0, lastT = 0;
+let raf = 0, lastT = 0, latestY = scrollY;
 export const tickStats = { fps: 60, tasks: 0 };
 function loop(t) {
     raf = 0;
     const dt = Math.min(64, lastT ? t - lastT : 16);
     lastT = t;
     tickStats.fps += (1000 / Math.max(dt, 1) - tickStats.fps) * 0.05;
-    const y = scrollY;
+    const y = latestY; /* cached from scroll events, never read per frame (it can force layout) */
     scr.vel += ((y - scr.y) - scr.vel) * 0.15;
     scr.y = y;
     scr.p = clamp(y / scr.max, 0, 1);
@@ -115,7 +124,7 @@ document.addEventListener('visibilitychange', () => {
     else start();
     emit('visibility', !document.hidden);
 });
-addEventListener('scroll', () => emit('scroll'), { passive: true });
+addEventListener('scroll', () => { latestY = scrollY; emit('scroll'); }, { passive: true });
 
 /* ---------- particle pool (capped, recycled) ---------- */
 const POOL_MAX = 80;
@@ -140,7 +149,7 @@ export function particle(x, y, ch, dx, dy, dur = 900, size = 14, color = PINK) {
     p.busy = true;
     p.anim?.cancel();
     const el = p.el;
-    el.textContent = ch;
+    el.innerHTML = rich(ch);
     el.style.cssText = `left:${x}px;top:${y}px;font-size:${size}px;color:${color}`;
     const move = reduce ? [0, 0] : [dx, dy];
     p.anim = el.animate([
@@ -150,7 +159,7 @@ export function particle(x, y, ch, dx, dy, dur = 900, size = 14, color = PINK) {
     p.anim.onfinish = () => { p.busy = false; };
 }
 
-export function burst(x, y, n = 10, glyphs = ['♡', '✦', '🖤', '♡', '✧'], min = 40, max = 90) {
+export function burst(x, y, n = 10, glyphs = ['♡', '✦', ':heart:', '♡', '✧'], min = 40, max = 90) {
     if (reduce) n = Math.min(n, 3);
     for (let i = 0; i < n; i++) {
         const ang = (i / n) * Math.PI * 2 + rand(-0.2, 0.2);
@@ -173,7 +182,7 @@ function nextToast() {
     const item = toastQ.shift();
     if (!el || !item) { toastBusy = false; return; }
     toastBusy = true;
-    el.textContent = item[0];
+    el.innerHTML = rich(item[0]);
     el.classList.add('show');
     setTimeout(() => {
         el.classList.remove('show');

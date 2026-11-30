@@ -1,5 +1,5 @@
-/* terminal.js — a cute in-page terminal: draggable, minimisable, history + tab completion 🎀 */
-import { $, $$, on, emit, toast, scrollToEl, scrollToY, blip, reduce } from './core.js';
+/* terminal.js — a cute in-page terminal: draggable, minimisable, history + tab completion */
+import { $, $$, rich, icon, on, emit, toast, scrollToEl, scrollToY, blip, reduce } from './core.js';
 import { kuromiParty, summonBat } from './fun.js';
 import { toggleTheme } from './settings.js';
 import { LIST, ach } from './achievements.js';
@@ -32,18 +32,18 @@ export function initTerminal() {
 
     const print = (t, cls = '') => {
         const p = document.createElement('div');
-        p.className = 'tl-out ' + cls; p.textContent = t;
+        p.className = 'tl-out ' + cls; p.innerHTML = rich(t);
         body.appendChild(p); body.scrollTop = body.scrollHeight;
     };
     const printLink = (label, href) => {
         const a = document.createElement('a');
-        a.href = href; a.textContent = label; a.className = 'tl-out';
+        a.href = href; a.innerHTML = rich(label); a.className = 'tl-out';
         if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', label + ' (opens in a new tab)'); }
         body.appendChild(a); body.appendChild(document.createElement('br'));
     };
     const contact = () => {
         print('✦ say hi ✦', 'ok');
-        printLink('✉ aimanmalik4400@gmail.com', 'mailto:aimanmalik4400@gmail.com');
+        printLink(':mail: aimanmalik4400@gmail.com', 'mailto:aimanmalik4400@gmail.com');
         printLink('✦ instagram @aim.an9110', 'https://www.instagram.com/aim.an9110/');
     };
 
@@ -88,7 +88,7 @@ export function initTerminal() {
             case 'ls': print(SECTIONS.map(s => s + '/').join('  ') + '\n' + Object.keys(FILES).join('  ')); break;
             case 'cd': {
                 const s = arg.replace(/[/~.]/g, '') || 'intro';
-                if (!SECTIONS.includes(s)) { print(`cd: no such section: ${s} 💀`, 'err'); break; }
+                if (!SECTIONS.includes(s)) { print(`cd: no such section: ${s} :skull:`, 'err'); break; }
                 print('→ flying to ' + s + ' ✦');
                 s === 'intro' ? scrollToY(0) : scrollToEl(document.getElementById(s), 0);
                 break;
@@ -104,15 +104,15 @@ export function initTerminal() {
                     print('[sudo] password for you: ********');
                     setTimeout(() => print('permission granted ✦✦✦', 'ok big'), 500);
                     setTimeout(() => { kuromiParty('hire'); scrollToEl(document.getElementById('contact'), 0); contact(); }, 1100);
-                } else print('nice try 💀 (psst: sudo hire aiman)', 'err');
+                } else print('nice try :skull: (psst: sudo hire aiman)', 'err');
                 break;
-            case 'kuromi': kuromiParty('terminal'); print('🎉 party started'); break;
-            case 'bats': for (let i = 0; i < 5; i++) setTimeout(summonBat, i * 220); print('🦇🦇🦇'); break;
+            case 'kuromi': kuromiParty('terminal'); print(':party: party started'); break;
+            case 'bats': for (let i = 0; i < 5; i++) setTimeout(summonBat, i * 220); print(':bat::bat::bat:'); break;
             case 'theme': toggleTheme(); print('theme: ' + document.documentElement.dataset.theme); break;
             case 'game': close(); emit('start-game'); break;
             case 'xray': emit('xray-toggle'); print('x-ray toggled ✦ (press X too)'); break;
-            case 'stickers': emit('stickers-open'); print('📒 sticker book opened'); break;
-            case 'achievements': print(LIST.map(([id, name, g]) => (ach.got.has(id) ? `${g} ${name}` : '🔒 ???')).join('\n') + `\n${ach.got.size}/${LIST.length} found`); break;
+            case 'stickers': emit('stickers-open'); print(':book: sticker book opened'); break;
+            case 'achievements': print(LIST.map(([id, name, g]) => (ach.got.has(id) ? `${g} ${name}` : ':lock: ???')).join('\n') + `\n${ach.got.size}/${LIST.length} found`); break;
             case 'contact': case 'socials': contact(); break;
             case 'date': print(new Date().toLocaleString('en-GB', { timeZone: 'Asia/Karachi' }) + ' (Islamabad)'); break;
             case 'echo': print(arg || '…'); break;
@@ -120,7 +120,7 @@ export function initTerminal() {
             case 'exit': close(); break;
             case 'rm':
                 if (/-rf\s+\/?/.test(arg)) { print('rm: absolutely not.', 'err'); emit('nope'); }
-                else print('rm: what are you trying to delete?? 💀', 'err');
+                else print('rm: what are you trying to delete?? :skull:', 'err');
                 break;
             default: print(`${cmd}: command not found. type \`help\` ♡`, 'err');
         }
@@ -148,10 +148,10 @@ export function initTerminal() {
     on('nope', () => {
         const k = document.createElement('div');
         k.className = 'nope-run'; k.setAttribute('aria-hidden', 'true');
-        k.innerHTML = '<span>NOPE 💀</span><img src="kuromi.png" alt="">';
+        k.innerHTML = '<span>NOPE ' + icon('skull') + '</span><img src="kuromi-sm.webp" alt="">';
         document.body.appendChild(k);
         const a = k.animate([{ transform: 'translateX(-160px)' }, { transform: `translateX(${innerWidth + 160}px)` }], { duration: reduce ? 1 : 1600, easing: 'ease-in' });
         a.onfinish = () => k.remove();
-        toast('NOPE 💀 nothing was deleted');
+        toast('NOPE :skull: nothing was deleted');
     });
 }

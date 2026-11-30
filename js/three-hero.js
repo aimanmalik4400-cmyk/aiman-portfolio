@@ -30,7 +30,7 @@ export async function initThreeHero() {
     const rim = new THREE.PointLight(0xff9acb, 30, 20); rim.position.set(-4, -2, 3); scene.add(rim);
 
     /* kuromi on an alpha-tested plane + soft glow sprite */
-    const tex = await new THREE.TextureLoader().loadAsync('kuromi.png');
+    const tex = await new THREE.TextureLoader().loadAsync('kuromi-512.webp');
     tex.colorSpace = THREE.SRGBColorSpace;
     const aspect = tex.image.height / tex.image.width;
     const kPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2 * aspect),
@@ -126,10 +126,10 @@ export async function initThreeHero() {
         if (!hit) return;
         const t = trinkets.find(x => x.obj === hit.object.userData.root);
         t.dead = true; t.obj.visible = false;
-        burst(e.clientX, e.clientY, 14, t.kind === 'skull' ? ['💀', '✦', '🖤'] : ['♡', '✦', '🎀', '✧'], 40, 110);
+        burst(e.clientX, e.clientY, 14, t.kind === 'skull' ? [':skull:', '✦', ':heart:'] : ['♡', '✦', ':bow:', '✧'], 40, 110);
         blip('pop');
         hero3d.popped++;
-        toast(pick([`pop! ${t.kind} #${hero3d.popped} ✦`, 'boop ♡', 'it\'ll grow back, promise 🎀']));
+        toast(pick([`pop! ${t.kind} #${hero3d.popped} ✦`, 'boop ♡', 'it\'ll grow back, promise :bow:']));
         emit('trinket-pop', hero3d.popped);
         setTimeout(() => spawn(t), rand(4000, 8000));
     });

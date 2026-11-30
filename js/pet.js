@@ -1,6 +1,6 @@
-/* pet.js — kuromi pet state machine: idle → curious → hop → dodge → sleepy → asleep → wake → party 🖤
+/* pet.js — kuromi pet state machine: idle → curious → hop → dodge → sleepy → asleep → wake → party
    + section reactions, Islamabad time-of-day lines, treats + hearts meter, keyboard pet dock */
-import { $, $$, rand, pick, clamp, reduce, ptr, on, emit, toast, blip, burst, centerOf, pkTime } from './core.js';
+import { $, $$, icon, rand, pick, clamp, reduce, ptr, on, emit, toast, blip, burst, centerOf, pkTime } from './core.js';
 import { K, say, jump, pickSpot } from './kuromi.js';
 import { kuromiParty } from './fun.js';
 
@@ -17,19 +17,19 @@ function setState(s) {
 
 const SECTION_LINES = {
     intro: ['welcome to aiman\'s world ♡', 'scroll, i dare you ✦'],
-    about: ['that\'s aiman! hi aiman ♡', 'flip the ID card, i hid something 🤫'],
-    education: ['ooh, education! 📚', 'turn the pages ✧'],
-    experience: ['teaching? respect ✦', 'two years of patience 🖤'],
-    learning: ['press ▶, it\'s fake but cute 💻', 'missing semicolon detected 💀'],
-    loves: ['aiman is still writing these ✍️', 'polaroid time 📸'],
-    skills: ['spin the globe! 🌐', 'click a superpower ✦'],
-    contact: ['say hi!! she\'s nice ♡', 'the envelope is for you 💌']
+    about: ['that\'s aiman! hi aiman ♡', 'flip the ID card, i hid something :shh:'],
+    education: ['ooh, education! :books:', 'turn the pages ✧'],
+    experience: ['teaching? respect ✦', 'two years of patience :heart:'],
+    learning: ['press ▶, it\'s fake but cute :laptop:', 'missing semicolon detected :skull:'],
+    loves: ['aiman is still writing these :pen:', 'polaroid time :camera:'],
+    skills: ['spin the globe! :globe:', 'click a superpower ✦'],
+    contact: ['say hi!! she\'s nice ♡', 'the envelope is for you :letter:']
 };
 function timeLine() {
     const { h } = pkTime();
-    if (h >= 1 && h < 5) return `it's ${h}am in islamabad… go to sleep 💀`;
-    if (h >= 5 && h < 9) return 'good morning from islamabad ☀️';
-    if (h >= 22 || h < 1) return 'it\'s late in islamabad, night owl 🦉';
+    if (h >= 1 && h < 5) return `it's ${h}am in islamabad… go to sleep :skull:`;
+    if (h >= 5 && h < 9) return 'good morning from islamabad :sun:';
+    if (h >= 22 || h < 1) return 'it\'s late in islamabad, night owl :owl:';
     return null;
 }
 
@@ -48,7 +48,7 @@ export function initPet() {
             setState('wake');
             if (was === 'asleep') { emit('woke-kuromi'); blip('pop'); }
             if (K.el.classList.contains('show') && !reduce) jump({ x: K.pos.x, y: K.pos.y - 1 }, { height: 70, dur: 500 });
-            say(pick(['huh?! i\'m up! 💀', 'w-who\'s there?!', '*yawn* hi ♡']));
+            say(pick(['huh?! i\'m up! :skull:', 'w-who\'s there?!', '*yawn* hi ♡']));
             setTimeout(() => pet.state === 'wake' && setState('idle'), 1500);
         }
     };
@@ -89,15 +89,15 @@ export function initPet() {
         meter.style.setProperty('--fill', pet.hearts / 5);
         meter.setAttribute('aria-valuenow', pet.hearts);
         const [x, y] = centerOf(K.el);
-        burst(x, y, 8, ['♡', '💖', treat], 30, 70);
+        burst(x, y, 8, ['♡', ':sheart:', `:${treat}:`], 30, 70);
         blip('pop');
         emit('fed-kuromi', pet.fed);
         if (pet.hearts >= 5) {
-            say('i love you!! dance time 💃', 2500);
+            say('i love you!! dance time :dance:', 2500);
             kuromiParty('fed');
             pet.hearts = 0;
             setTimeout(() => { meter.style.setProperty('--fill', 0); meter.setAttribute('aria-valuenow', 0); }, 2000);
-        } else say(pick([`yum ${treat}!`, 'nom nom ♡', 'more pls 🥺', `${treat}!! my fave`]));
+        } else say(pick([`yum :${treat}:!`, 'nom nom ♡', 'more pls :plead:', `:${treat}:!! my fave`]));
     };
     const ensureVisible = () => { K.el.classList.add('show'); };
     $$('.treat').forEach(b => {
@@ -106,7 +106,7 @@ export function initPet() {
             if (e.pointerType === 'mouse' && e.button !== 0) return;
             b._dragged = false;
             const ghost = document.createElement('span');
-            ghost.className = 'drag-treat'; ghost.textContent = b.dataset.treat; ghost.setAttribute('aria-hidden', 'true');
+            ghost.className = 'drag-treat'; ghost.innerHTML = icon(b.dataset.treat); ghost.setAttribute('aria-hidden', 'true');
             const sx = e.clientX, sy = e.clientY;
             let started = false;
             const over = (x, y) => { const r = K.el.getBoundingClientRect(); return x > r.left - 20 && x < r.right + 20 && y > r.top - 20 && y < r.bottom + 20; };
@@ -122,7 +122,7 @@ export function initPet() {
                 if (!started) return;
                 ghost.remove();
                 if (over(ev.clientX, ev.clientY)) feed(b.dataset.treat);
-                else say('hey, that was for me 🥺');
+                else say('hey, that was for me :plead:');
                 setTimeout(() => { b._dragged = false; }, 0);
             };
             addEventListener('pointermove', move); addEventListener('pointerup', up);
@@ -140,7 +140,7 @@ export function initPet() {
     $$('.pet-actions button').forEach(b => b.addEventListener('click', () => {
         ensureVisible();
         const act = b.dataset.act;
-        if (act === 'pat') { const [x, y] = centerOf(K.el); burst(x, y, 6, ['♡', '✦'], 20, 50); say(pick(['hehe ♡', 'purr… wait i\'m not a cat 💀', 'more pats pls'])); blip('click'); emit('pat'); }
+        if (act === 'pat') { const [x, y] = centerOf(K.el); burst(x, y, 6, ['♡', '✦'], 20, 50); say(pick(['hehe ♡', 'purr… wait i\'m not a cat :skull:', 'more pats pls'])); blip('click'); emit('pat'); }
         if (act === 'wake') { lastInput = 0; setState('asleep'); wakeUp(); }
         if (act === 'hop') jump(pickSpot());
         if (act === 'game') emit('start-game');

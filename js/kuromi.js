@@ -1,5 +1,5 @@
-/* kuromi.js — the roaming little devil 🖤 */
-import { $, rand, pick, clamp, reduce, fine, PINK, LAV, particle, burst, toast, on, emit, tick, ptr, blip } from './core.js';
+/* kuromi.js — the roaming little devil */
+import { $, rich, rand, pick, clamp, reduce, fine, PINK, LAV, particle, burst, toast, on, emit, tick, ptr, blip } from './core.js';
 
 export const K = { el: null, img: null, bubble: null, pos: { x: 0, y: 0 }, jumping: false, caught: 0, curve: null };
 
@@ -24,9 +24,9 @@ export function pickSpot() {
 }
 
 let bubbleTimer;
-const LINES = ['Keep scrolling! ♡', 'Boo! ✦', 'Hehe~', 'Wheee!', 'Catch me!', 'Nice portfolio, right?', 'Hire Aiman! ✧', 'Pookie alert 🎀'];
+const LINES = ['Keep scrolling! ♡', 'Boo! ✦', 'Hehe~', 'Wheee!', 'Catch me!', 'Nice portfolio, right?', 'Hire Aiman! ✧', 'Pookie alert :bow:'];
 export function say(text, ms = 1800) {
-    K.bubble.textContent = text || pick(LINES);
+    K.bubble.innerHTML = rich(text || pick(LINES));
     K.bubble.classList.add('show');
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(() => K.bubble.classList.remove('show'), ms);
@@ -90,12 +90,12 @@ export function jump(to, opts = {}) {
 
 export function catchHer() {
     const w = size();
-    burst(K.pos.x + w / 2, K.pos.y + w / 2, 12, ['♡', '🖤', '♡', '💀'], 50, 90);
+    burst(K.pos.x + w / 2, K.pos.y + w / 2, 12, ['♡', ':heart:', '♡', ':skull:'], 50, 90);
     blip('catch');
     K.caught++;
     emit('kuromi-caught', K.caught);
-    if (K.caught === 5) toast('🏆 Certified Kuromi catcher! 🖤');
-    else toast(`You caught Kuromi! 🖤 × ${K.caught}`);
+    if (K.caught === 5) toast(':trophy: Certified Kuromi catcher! :heart:');
+    else toast(`You caught Kuromi! :heart: × ${K.caught}`);
 }
 
 export function initKuromi() {
@@ -122,7 +122,7 @@ export function initKuromi() {
         if (isNear && !near && !K.jumping && performance.now() - lastDodge > 1500 && Math.random() < 0.55) {
             lastDodge = performance.now();
             emit('kuromi-dodge');
-            jump(pickSpot()).then(() => say(pick(['Too slow~ 💀', 'Nope! ♡', 'Hehe, missed!', 'Catch me if you can ✦'])));
+            jump(pickSpot()).then(() => say(pick(['Too slow~ :skull:', 'Nope! ♡', 'Hehe, missed!', 'Catch me if you can ✦'])));
         }
         near = isNear;
     }, { passive: true });

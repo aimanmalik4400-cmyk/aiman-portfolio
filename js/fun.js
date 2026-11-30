@@ -1,11 +1,11 @@
-/* fun.js — typing, count-ups, tilt cards, magnetic buttons, trail, taps, bats, kuromi party 🎀 */
-import { $, $$, rand, pick, reduce, fine, PINK, LAV, particle, burst, toast, emit, on, blip, ptr, tick, tween } from './core.js';
+/* fun.js — typing, count-ups, tilt cards, magnetic buttons, trail, taps, bats, kuromi party */
+import { $, $$, icon, rand, pick, reduce, fine, PINK, LAV, particle, burst, toast, emit, on, blip, ptr, tick, tween } from './core.js';
 
 export function initTyping() {
     const typed = $('#typed');
     if (!typed || reduce) return;
     const words = ['a curious student ✦', 'a big dreamer ♡', 'a future computer scientist',
-        'a patient teacher ✧', 'a certified pookie 🎀', 'learning C++ every day'];
+        'a patient teacher ✧', 'a certified pookie ♡', 'learning C++ every day'];
     let w = 0, i = 0, deleting = false;
     (function step() {
         const chars = Array.from(words[w]);
@@ -68,7 +68,7 @@ export function initTrail() {
         const now = performance.now();
         if (now - last < 50) return;
         last = now;
-        const ch = Math.random() < 0.06 ? '💀' : (Math.random() < 0.5 ? '✦' : '♡');
+        const ch = Math.random() < 0.06 ? ':skull:' : (Math.random() < 0.5 ? '✦' : '♡');
         particle(e.clientX, e.clientY, ch, rand(-15, 15), rand(20, 45), 800, rand(8, 14), Math.random() < 0.5 ? PINK : LAV);
     }, { passive: true });
 }
@@ -86,13 +86,13 @@ export function kuromiParty(reason = 'party') {
     if (partying) return;
     partying = true;
     setTimeout(() => { partying = false; }, 3500);
-    toast('✦ KUROMI PARTY ✦ 💀🎀');
+    toast('✦ KUROMI PARTY ✦ :skull::bow:');
     blip('win');
     emit('party', reason);
     if (reduce) { burst(innerWidth / 2, innerHeight / 2, 3); return; }
     for (let i = 0; i < 22; i++) {
         const im = document.createElement('img');
-        im.src = 'kuromi.png'; im.alt = ''; im.className = 'rain';
+        im.src = 'kuromi-sm.webp'; im.alt = ''; im.className = 'rain';
         im.setAttribute('aria-hidden', 'true');
         im.style.width = rand(36, 90) + 'px';
         im.style.left = rand(-3, 97) + 'vw';
@@ -102,7 +102,7 @@ export function kuromiParty(reason = 'party') {
             { transform: `translateY(${innerHeight + 160}px) rotate(${rand(-360, 360)}deg)` }
         ], { duration: rand(2200, 4200), delay: rand(0, 1200), easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'backwards' }).onfinish = () => im.remove();
     }
-    for (let i = 0; i < 6; i++) setTimeout(() => burst(rand(0.1, 0.9) * innerWidth, rand(0.2, 0.7) * innerHeight, 10, ['♡', '🖤', '💀', '🎀', '✦']), i * 250);
+    for (let i = 0; i < 6; i++) setTimeout(() => burst(rand(0.1, 0.9) * innerWidth, rand(0.2, 0.7) * innerHeight, 10, ['♡', ':heart:', ':skull:', ':bow:', '✦']), i * 250);
 }
 
 export function initParty() {
@@ -125,12 +125,12 @@ export function initParty() {
     });
 }
 
-/* ---------- bats: fly by, avoid the cursor, click → 💜 ---------- */
+/* ---------- bats: fly by, avoid the cursor, click → ---------- */
 export function summonBat() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'bat';
-    b.textContent = '🦇';
+    b.innerHTML = icon('bat');
     b.setAttribute('aria-label', 'a little bat, click to turn it into a heart');
     b.tabIndex = -1;
     const ltr = Math.random() < 0.5;
@@ -151,8 +151,8 @@ export function summonBat() {
     });
     function finish() { stop(); b.remove(); }
     b.addEventListener('click', e => {
-        burst(e.clientX, e.clientY, 8, ['💜', '♡', '🖤'], 30, 70);
-        particle(e.clientX, e.clientY, '💜', 0, -60, 1100, 30, LAV);
+        burst(e.clientX, e.clientY, 8, [':lheart:', '♡', ':heart:'], 30, 70);
+        particle(e.clientX, e.clientY, ':lheart:', 0, -60, 1100, 30, LAV);
         blip('pop');
         emit('bat-pop');
         finish();

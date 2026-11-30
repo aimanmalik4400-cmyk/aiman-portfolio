@@ -1,5 +1,5 @@
 /* settings.js — theme switch (midnight / sweet dreams), sound toggle, custom right-click menu ✦ */
-import { $, $$, store, sound, blip, emit, on, toast, rand } from './core.js';
+import { $, $$, icon, store, sound, blip, emit, on, toast, rand } from './core.js';
 import { summonBat } from './fun.js';
 
 export function setTheme(t, animate = true) {
@@ -9,7 +9,7 @@ export function setTheme(t, animate = true) {
         const sweet = t === 'sweet';
         btn.setAttribute('aria-pressed', sweet);
         btn.setAttribute('aria-label', sweet ? 'switch to midnight (dark) theme' : 'switch to sweet dreams (light) theme');
-        btn.firstElementChild.textContent = sweet ? '☁️' : '🌙';
+        btn.firstElementChild.innerHTML = icon(sweet ? 'cloud' : 'moon');
         $('meta[name="theme-color"]').content = sweet ? '#fff4fa' : '#100b18';
     };
     if (animate && document.startViewTransition && !document.documentElement.classList.contains('calm')) document.startViewTransition(apply);
@@ -30,10 +30,10 @@ export function initSettings() {
     const showSound = v => {
         sb.setAttribute('aria-pressed', v);
         sb.setAttribute('aria-label', 'sound effects: ' + (v ? 'on' : 'off'));
-        sb.firstElementChild.textContent = v ? '🔊' : '🔇';
+        sb.firstElementChild.innerHTML = icon(v ? 'sound' : 'mute');
     };
     showSound(sound.on);
-    sb.addEventListener('click', () => { sound.on = !sound.on; showSound(sound.on); if (sound.on) blip('win'); toast(sound.on ? 'sound on ♪ tiny blips only' : 'sound off 🔇'); });
+    sb.addEventListener('click', () => { sound.on = !sound.on; showSound(sound.on); if (sound.on) blip('win'); toast(sound.on ? 'sound on ♪ tiny blips only' : 'sound off :mute:'); });
 
     /* custom right-click menu (hold shift for the native one) */
     const menu = $('.ctx-menu');
@@ -69,7 +69,7 @@ export function initSettings() {
             catch { toast('couldn\'t copy, here it is: #' + ctxSection); }
         }
         if (act === 'xray') emit('xray-toggle');
-        if (act === 'bats') { for (let i = 0; i < 5; i++) setTimeout(summonBat, i * rand(150, 350)); toast('🦇 bats summoned 💀'); emit('bats-summoned'); }
+        if (act === 'bats') { for (let i = 0; i < 5; i++) setTimeout(summonBat, i * rand(150, 350)); toast(':bat: bats summoned :skull:'); emit('bats-summoned'); }
         if (act === 'terminal') emit('terminal-open');
     });
 }

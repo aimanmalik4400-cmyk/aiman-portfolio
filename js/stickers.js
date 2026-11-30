@@ -1,7 +1,7 @@
-/* stickers.js — hidden stickers → sticker book drawer → drag them onto the page (persisted per viewer) 📒 */
-import { $, $$, rand, store, emit, toast, blip, burst, centerOf } from './core.js';
+/* stickers.js — hidden stickers → sticker book drawer → drag them onto the page (persisted per viewer) */
+import { $, $$, rich, rand, store, emit, toast, blip, burst, centerOf } from './core.js';
 
-const ALL = { bow: '🎀', skull: '💀', star: '⭐', bat: '🦇', heart: '💖', moon: '🌙' };
+const ALL = { bow: ':bow:', skull: ':skull:', star: ':star:', bat: ':bat:', heart: ':sheart:', moon: ':moon:' };
 export const stickers = { found: new Set(store.get('stickers', [])), total: Object.keys(ALL).length };
 
 export function initStickers() {
@@ -17,7 +17,7 @@ export function initStickers() {
             const b = document.createElement('button');
             b.type = 'button';
             const has = stickers.found.has(id);
-            b.textContent = has ? g : '?';
+            b.innerHTML = has ? rich(g) : '?';
             b.disabled = !has;
             b.setAttribute('aria-label', has ? `${id} sticker: drag onto the page or press to place` : 'not found yet');
             if (has) wireDrag(b, id);
@@ -31,7 +31,7 @@ export function initStickers() {
         layer.innerHTML = '';
         placed.forEach((p, i) => {
             const el = document.createElement('span');
-            el.className = 'placed'; el.textContent = ALL[p.id];
+            el.className = 'placed'; el.innerHTML = rich(ALL[p.id]);
             el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; el.style.rotate = p.r + 'deg';
             el.addEventListener('pointerdown', e => {
                 e.preventDefault();
@@ -56,7 +56,7 @@ export function initStickers() {
         b.addEventListener('pointerdown', e => {
             b._dragged = false;
             const ghost = document.createElement('span');
-            ghost.className = 'drag-treat'; ghost.textContent = ALL[id];
+            ghost.className = 'drag-treat'; ghost.innerHTML = rich(ALL[id]);
             const sx = e.clientX, sy = e.clientY;
             let on = false;
             const mv = ev => {
@@ -79,7 +79,7 @@ export function initStickers() {
         const [x, y] = centerOf(h);
         burst(x, y, 12, [ALL[id], '✦', '♡'], 40, 90);
         blip('win');
-        toast(`sticker found: ${ALL[id]} (${stickers.found.size}/${stickers.total}) open the 📒 book`);
+        toast(`sticker found: ${ALL[id]} (${stickers.found.size}/${stickers.total}) open the :book: book`);
         save(); render();
         emit('sticker-found', stickers.found.size);
         if (stickers.found.size === stickers.total) emit('all-stickers');

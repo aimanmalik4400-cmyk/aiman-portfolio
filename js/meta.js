@@ -1,6 +1,6 @@
 /* meta.js — the site knows it's a website: x-ray exploded view, debug kuromi, tab awareness, canvas favicon,
    console greeting, copy hook, presence line, "you are here" whispers, cheat sheet, + §6 polish ✦ */
-import { $, $$, rand, pick, clamp, reduce, fine, ptr, on, emit, toast, store, particle, burst, blip, pkTime, poolStats, tickStats, PINK, LAV } from './core.js';
+import { $, $$, rich, icon, rand, pick, clamp, reduce, fine, ptr, on, emit, toast, store, particle, burst, blip, pkTime, poolStats, tickStats, PINK, LAV } from './core.js';
 import { K } from './kuromi.js';
 import { pet } from './pet.js';
 import { LIST, ach } from './achievements.js';
@@ -68,7 +68,7 @@ function initTab() {
     const title = document.title;
     let back = 0, left = 0;
     document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { document.title = 'come back… 🥺♡'; left = Date.now(); }
+        if (document.hidden) { document.title = 'come back… ♡'; left = Date.now(); }
         else {
             document.title = 'yay you\'re back ✦';
             clearTimeout(back); back = setTimeout(() => { document.title = title; }, 2000);
@@ -78,7 +78,7 @@ function initTab() {
     const link = document.querySelector('link[rel="icon"]');
     const c = document.createElement('canvas'); c.width = c.height = 32;
     const g = c.getContext('2d');
-    const img = new Image(); img.src = 'kuromi.png';
+    const img = new Image(); img.src = 'kuromi-sm.webp';
     let t = 0;
     const heart = s => {
         g.save(); g.translate(16, 17); g.scale(s, s);
@@ -86,19 +86,22 @@ function initTab() {
         g.bezierCurveTo(-14, -4, -8, -14, 0, -6); g.bezierCurveTo(8, -14, 14, -4, 0, 6);
         g.fillStyle = PINK; g.fill(); g.restore();
     };
-    setInterval(() => {
-        if (document.hidden && t > 0) return;
+    /* render each frame ONCE to a data URL, then just cycle hrefs (no per-tick encoding).
+       touch devices don't show tab favicons, so they skip the animation entirely */
+    if (matchMedia('(pointer: coarse)').matches) return;
+    const frame = draw => { g.clearRect(0, 0, 32, 32); draw(); return c.toDataURL('image/png'); };
+    const beatFrames = [1, 1.18, 1, 1.12, 1, 1, 1, 1].map(s => frame(() => heart(s * 1.05)));
+    let sleepFrames = null;
+    const makeSleep = () => ['z', 'Z'].map(z => frame(() => {
+        g.globalAlpha = 0.8; g.drawImage(img, 2, 5, 26, 24); g.globalAlpha = 1;
+        g.fillStyle = LAV; g.font = 'bold 11px sans-serif'; g.fillText(z, 22, 10);
+    }));
+    setTimeout(() => setInterval(() => {
+        if (document.hidden) return;
         t++;
-        g.clearRect(0, 0, 32, 32);
-        if (pet.state === 'asleep' && img.complete) {
-            g.globalAlpha = 0.8; g.drawImage(img, 2, 4, 24, 28); g.globalAlpha = 1;
-            g.fillStyle = LAV; g.font = 'bold 11px sans-serif'; g.fillText(t % 4 < 2 ? 'z' : 'Z', 22, 10);
-        } else {
-            const beat = [1, 1.18, 1, 1.12, 1, 1, 1, 1][t % 8];
-            heart(beat * 1.05);
-        }
-        link.href = c.toDataURL('image/png');
-    }, reduce ? 1500 : 180);
+        if (pet.state === 'asleep' && img.complete) { sleepFrames ??= makeSleep(); link.href = sleepFrames[(t >> 2) % 2]; }
+        else if (!reduce) link.href = beatFrames[t % 8];
+    }, 220), 4000);
 }
 
 /* ---------- dev console greeting + window.pookie() ---------- */
@@ -107,12 +110,12 @@ function initConsole() {
      /\_/\      ___
     ( o.o )   ( ♡ )
      > ^ <     ¯¯¯
-   /|  💀 |\    kuromi was here`;
+   /| x_x |\    kuromi was here`;
     console.log('%c' + art, 'color:#ff9acb;font-family:monospace');
     console.log('%chi fellow dev ♡ type pookie() in the console', 'color:#d7a7ff;font-size:14px;font-weight:bold');
     window.pookie = () => {
-        burst(innerWidth / 2, innerHeight / 2, 24, ['♡', '💀', '🎀', '✦'], 80, 220);
-        toast('a dev found the console egg 💻♡');
+        burst(innerWidth / 2, innerHeight / 2, 24, ['♡', ':skull:', ':bow:', '✦'], 80, 220);
+        toast('a dev found the console egg :laptop:♡');
         const s = poolStats();
         console.table({ fps: Math.round(tickStats.fps), tickerTasks: tickStats.tasks, particlesLive: s.live, particleNodes: s.nodes, secrets: `${ach.got.size}/${LIST.length}` });
         return 'you are now officially pookie ✦';
@@ -133,13 +136,13 @@ function initCopy() {
 function initPresence() {
     const el = $('.presence');
     if (!el) return;
-    const MSGS = [[0, 5, 'aiman is (hopefully) asleep 🌙'], [5, 9, 'aiman is probably getting ready for class ☀️'], [9, 14, 'aiman is probably in a lecture 📚'],
-        [14, 17, 'aiman is probably debugging C++ 💻'], [17, 20, 'aiman is probably doing assignments ✍️'], [20, 23, 'aiman is probably debugging C++ 💻'], [23, 24, 'aiman is probably still debugging C++ 💀']];
+    const MSGS = [[0, 5, 'aiman is (hopefully) asleep :moon:'], [5, 9, 'aiman is probably getting ready for class :sun:'], [9, 14, 'aiman is probably in a lecture :books:'],
+        [14, 17, 'aiman is probably debugging C++ :laptop:'], [17, 20, 'aiman is probably doing assignments :pen:'], [20, 23, 'aiman is probably debugging C++ :laptop:'], [23, 24, 'aiman is probably still debugging C++ :skull:']];
     const upd = () => {
         const { h, m } = pkTime();
         const h12 = ((h + 11) % 12) + 1, ap = h < 12 ? 'am' : 'pm';
         const msg = MSGS.find(([a, b]) => h >= a && h < b)[2];
-        el.textContent = `it's ${h12}:${String(m).padStart(2, '0')} ${ap} in Islamabad, ${msg}`;
+        el.innerHTML = rich(`it's ${h12}:${String(m).padStart(2, '0')} ${ap} in Islamabad, ${msg}`);
     };
     upd(); setInterval(upd, 30000);
 }
@@ -188,7 +191,7 @@ function initCheatSheet() {
                 <dt><kbd>shift</kbd>+right-click</dt><dd>native menu</dd>
             </dl>
             <h3>secrets found: ${ach.got.size} / ${LIST.length}</h3>
-            <ul class="secrets">${LIST.map(([id, name, g, hint]) => ach.got.has(id) ? `<li>${g} ${name}</li>` : `<li class="locked" title="hint: ${hint}">🔒 ???</li>`).join('')}</ul>
+            <ul class="secrets">${LIST.map(([id, name, g, hint]) => ach.got.has(id) ? `<li>${rich(g)} ${name}</li>` : `<li class="locked" title="hint: ${hint}">${icon('lock')} ???</li>`).join('')}</ul>
             <button type="button" class="button cheat-close">close ♡</button>
         </div>`;
         $('.cheat-close', m).addEventListener('click', close);
@@ -250,7 +253,7 @@ function initPolish() {
     $$('.polaroid .cap').forEach(c => {
         if (!c.textContent.trim().startsWith('TODO(aiman)')) return;
         const raw = c.textContent.trim();
-        c.innerHTML = `aiman is still writing this ✍️<small class="todo-tag">${raw}</small>`;
+        c.innerHTML = `aiman is still writing this ${icon('pen')}<small class="todo-tag">${raw}</small>`;
         c.closest('.polaroid').classList.add('todo-card');
     });
 }

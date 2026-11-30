@@ -1,5 +1,5 @@
-/* playground.js — C++ playground: preset snippets + a SIMULATED compile (nothing actually compiles) 💻 */
-import { $, $$, pick, emit, blip, reduce } from './core.js';
+/* playground.js — C++ playground: preset snippets + a SIMULATED compile (nothing actually compiles) */
+import { $, $$, rich, pick, emit, blip, reduce } from './core.js';
 
 const SNIPPETS = [
     {
@@ -61,13 +61,13 @@ struct Student {
 };
 
 int main() {
-    Student me = {"Aiman", 1, "goth-cute 🖤"};
+    Student me = {"Aiman", 1, "goth-cute ♡"};
     cout << "name: " << me.name << endl;
     cout << "semester: " << me.semester << endl;
     cout << "vibe: " << me.vibe << endl;
     return 0;
 }`,
-        out: 'name: Aiman\nsemester: 1\nvibe: goth-cute 🖤'
+        out: 'name: Aiman\nsemester: 1\nvibe: goth-cute ♡'
     }
 ];
 
@@ -116,11 +116,11 @@ export function initPlayground() {
         if (busy) return;
         busy = true; run.disabled = true;
         const s = SNIPPETS[cur];
-        const line = (t, cls = '') => { out.insertAdjacentHTML('beforeend', `<span class="${cls}">${esc(t)}</span>\n`); };
+        const line = (t, cls = '') => { out.insertAdjacentHTML('beforeend', `<span class="${cls}">${rich(t)}</span>\n`); };
         out.innerHTML = '';
         line(`$ g++ ${s.file} -o a.out`, 'muted');
         await wait(350);
-        for (const step of ['preprocessing… ✦', 'parsing the vibes…', pick(['counting semicolons… all present (this time)', 'checking for missing braces… found 0 💀', 'linking hearts…']), 'optimising cuteness -O2']) {
+        for (const step of ['preprocessing… ✦', 'parsing the vibes…', pick(['counting semicolons… all present (this time)', 'checking for missing braces… found 0 :skull:', 'linking hearts…']), 'optimising cuteness -O2']) {
             line('  ' + step, 'muted'); await wait(300);
         }
         line('compiled with 0 errors, 0 warnings ♡', 'ok');

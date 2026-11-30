@@ -1,5 +1,5 @@
-/* three-d.js — CSS 3D toys: lanyard ID, stat cubes, flipbook, chalkboard, skills globe, envelope, sway 🎀 */
-import { $, $$, rand, pick, clamp, reduce, fine, mobile, ptr, scr, tick, track, on, emit, burst, particle, toast, blip, centerOf, PINK, LAV } from './core.js';
+/* three-d.js — CSS 3D toys: lanyard ID, stat cubes, flipbook, chalkboard, skills globe, envelope, sway */
+import { $, $$, rich, icon, rand, pick, clamp, reduce, fine, mobile, ptr, scr, tick, track, on, emit, burst, particle, toast, blip, centerOf, PINK, LAV } from './core.js';
 
 /* progress of an element through the viewport: 0 when its top hits the bottom, 1 when its bottom hits the top */
 const through = el => { const r = track(el); return clamp((scr.y + scr.vh - r.top) / (r.h + scr.vh), 0, 1); };
@@ -150,10 +150,10 @@ export function initGlobe() {
     const showProof = (b) => {
         tags.forEach(t => t.classList.toggle('picked', t === b));
         const line = b.dataset.proof;
-        proof.textContent = line.startsWith('TODO(aiman)') ? 'aiman is still writing this ✍️' : line;
+        proof.innerHTML = rich(line.startsWith('TODO(aiman)') ? 'aiman is still writing this :pen:' : line);
         proof.dataset.todo = line.startsWith('TODO') ? '1' : '';
         const [x, y] = centerOf(b);
-        burst(x, y, 8, ['♡', '✦', '💀', '🎀'], 30, 70);
+        burst(x, y, 8, ['♡', '✦', ':skull:', ':bow:'], 30, 70);
         blip('pop');
         emit('skill-proof');
     };
@@ -234,7 +234,7 @@ export function initEnvelope() {
         const [x, y] = centerOf(hello);
         const plane = document.createElement('span');
         plane.className = 'plane'; plane.setAttribute('aria-hidden', 'true');
-        plane.textContent = '✉️';
+        plane.innerHTML = icon('mail');
         plane.style.left = x + 'px'; plane.style.top = y + 'px';
         document.body.appendChild(plane);
         blip('win');

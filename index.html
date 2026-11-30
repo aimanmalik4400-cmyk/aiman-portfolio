@@ -6,16 +6,15 @@
 <title>aiman's little world ♡ | Aiman Malik</title>
 <meta name="description" content="Aiman Malik: first-semester BS Computer Science student at Air University, Islamabad, with about two years of teaching experience. A goth-cute little corner of the internet.">
 <meta name="theme-color" content="#100b18">
-<link rel="icon" href="kuromi.png">
+<link rel="icon" href="kuromi-xs.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- fonts load without blocking the first paint -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap"></noscript>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/effects.css">
-<link rel="stylesheet" href="css/three-d.css">
-<link rel="stylesheet" href="css/scroll-fx.css">
-<link rel="stylesheet" href="css/ui.css">
-<link rel="stylesheet" href="css/meta.css">
+<link rel="stylesheet" href="css/icons.css">
 <link rel="stylesheet" href="css/print.css" media="print">
 <script type="module" src="js/main.js"></script>
 <script>
@@ -32,12 +31,12 @@ setTimeout(function () {
 <a class="skip-link" href="#main">skip to content ♡</a>
 
 <div class="loader" aria-hidden="true">
-    <img src="kuromi.png" alt="" width="110" height="128">
+    <img src="kuromi-sm.webp" alt="" width="110" height="101">
     <p class="loader-line">loading cuteness… ♡</p>
     <div class="loader-bar"><i></i></div>
 </div>
 
-<div class="scroll-progress" aria-hidden="true"><img class="runner" src="kuromi.png" alt="" width="34" height="40"></div>
+<div class="scroll-progress" aria-hidden="true"><img class="runner" src="kuromi-sm.webp" alt="" width="34" height="31"></div>
 <canvas class="warp" aria-hidden="true"></canvas>
 <svg class="kpath" aria-hidden="true"><path/></svg>
 <div class="odometer" aria-hidden="true">you've scrolled <b>0.0 m</b> ✦</div>
@@ -50,7 +49,7 @@ setTimeout(function () {
 <!-- ROAMING KUROMI: a real button, so keyboard users can catch her too -->
 <button class="roam-kuromi" type="button" aria-label="catch kuromi ♡">
     <span class="bubble" aria-hidden="true"></span>
-    <img src="kuromi.png" alt="" width="88" height="102">
+    <img src="kuromi-sm.webp" alt="" width="88" height="81">
 </button>
 
 <button class="to-top" type="button" aria-label="back to top">♡</button>
@@ -60,17 +59,17 @@ setTimeout(function () {
     <a class="logo" href="#intro" aria-label="aiman, back to the top">AIMAN<span aria-hidden="true">♡</span></a>
 
     <button class="nav-kuromi" type="button" aria-label="kuromi party (easter egg)">
-        <img src="kuromi.png" alt="" width="85" height="100">
+        <img src="kuromi-sm.webp" alt="" width="85" height="78">
     </button>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-        <span aria-hidden="true">🎀</span> menu
+        <span aria-hidden="true"><i class="ico ico-bow" aria-hidden="true"></i></span> menu
     </button>
 
     <div class="nav-tools">
-        <button class="tool theme-toggle" type="button" aria-pressed="false" aria-label="switch to sweet dreams (light) theme"><span aria-hidden="true">🌙</span></button>
-        <button class="tool sound-toggle" type="button" aria-pressed="false" aria-label="sound effects: off"><span aria-hidden="true">🔇</span></button>
-        <button class="tool term-toggle" type="button" aria-label="open the terminal (shortcut: backtick)"><span aria-hidden="true">🎀</span></button>
+        <button class="tool theme-toggle" type="button" aria-pressed="false" aria-label="switch to sweet dreams (light) theme"><span aria-hidden="true"><i class="ico ico-moon" aria-hidden="true"></i></span></button>
+        <button class="tool sound-toggle" type="button" aria-pressed="false" aria-label="sound effects: off"><span aria-hidden="true"><i class="ico ico-mute" aria-hidden="true"></i></span></button>
+        <button class="tool term-toggle" type="button" aria-label="open the terminal (shortcut: backtick)"><span aria-hidden="true"><i class="ico ico-bow" aria-hidden="true"></i></span></button>
     </div>
 
     <nav aria-label="sections">
@@ -93,7 +92,7 @@ setTimeout(function () {
 <section class="hero" id="intro" aria-labelledby="hero-title">
 
     <canvas class="hero-gl" aria-hidden="true"></canvas>
-    <img class="hero-kuromi" src="kuromi.png" alt="" aria-hidden="true">
+    <img width="220" height="202" class="hero-kuromi" src="kuromi-sm.webp" alt="" aria-hidden="true">
 
     <div class="hero-text">
         <button class="hidden-sticker hs-moon" type="button" data-sticker="moon" aria-label="a hidden sticker! collect it"></button>
@@ -117,11 +116,11 @@ setTimeout(function () {
     <div class="hero-card">
         <button class="card-inner" type="button" aria-label="flip the kuromi card">
             <span class="orbit" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i></span>
-            <img class="card-kuromi" src="kuromi.png" alt="" width="216" height="250">
-            <span class="heart" aria-hidden="true">🖤</span>
-            <span class="sticker s1" aria-hidden="true">certified pookie 🎀</span>
+            <img class="card-kuromi" src="kuromi-sm.webp" alt="" width="216" height="198">
+            <span class="heart" aria-hidden="true"><i class="ico ico-heart" aria-hidden="true"></i></span>
+            <span class="sticker s1" aria-hidden="true">certified pookie <i class="ico ico-bow" aria-hidden="true"></i></span>
             <span class="sticker s2" aria-hidden="true">little devil ✦</span>
-            <span class="sticker s3" aria-hidden="true">C++ era 💻</span>
+            <span class="sticker s3" aria-hidden="true">C++ era <i class="ico ico-laptop" aria-hidden="true"></i></span>
         </button>
     </div>
 
@@ -140,7 +139,7 @@ setTimeout(function () {
 
     <div class="about-heading">
         <h2 class="section-title" id="about-title">Get To Know <span>Me</span></h2>
-        <img class="jumping-kuromi" src="kuromi.png" alt="" aria-hidden="true" width="100" height="115">
+        <img class="jumping-kuromi" src="kuromi-sm.webp" alt="" aria-hidden="true" width="100" height="92">
     </div>
 
     <div class="about-grid">
@@ -154,7 +153,7 @@ setTimeout(function () {
             <p>
                 i love learning, growing a little every day and finding creative
                 ways to say things. this site is my sketchbook. scroll slowly, click
-                things, and say hi to the little devil who follows you around 🖤
+                things, and say hi to the little devil who follows you around <i class="ico ico-heart" aria-hidden="true"></i>
             </p>
         </div>
 
@@ -167,7 +166,7 @@ setTimeout(function () {
                     <span class="id-face id-front" aria-hidden="true">
                         <span class="id-clip"></span>
                         <span class="id-uni">AIR UNIVERSITY</span>
-                        <span class="id-photo"><img src="kuromi.png" alt="" width="70" height="80"></span>
+                        <span class="id-photo"><img src="kuromi-sm.webp" alt="" width="70" height="64"></span>
                         <span class="id-name">Aiman Malik</span>
                         <span class="id-row"><b>BSCS</b> · Semester 01</span>
                         <span class="id-num">ID: pookie-001</span>
@@ -189,25 +188,25 @@ setTimeout(function () {
         <button class="stat cube-wrap" type="button" aria-label="19 years old. click to roll the cube">
             <span class="cube" aria-hidden="true">
                 <span class="face f-front"><b class="num" data-count>19</b><span>Years Old</span></span>
-                <span class="face f-right"><b>🎂</b><span>nineteen</span></span>
+                <span class="face f-right"><b><i class="ico ico-birthday" aria-hidden="true"></i></b><span>nineteen</span></span>
                 <span class="face f-back"><span>one more year of being a teen ✦</span></span>
-                <span class="face f-left"><b>🖤</b><span>age</span></span>
+                <span class="face f-left"><b><i class="ico ico-heart" aria-hidden="true"></i></b><span>age</span></span>
             </span>
         </button>
         <button class="stat cube-wrap" type="button" aria-label="2 plus years teaching. click to roll the cube">
             <span class="cube" aria-hidden="true">
                 <span class="face f-front"><b class="num" data-count>02+</b><span>Years Teaching</span></span>
-                <span class="face f-right"><b>👩🏻‍🏫</b><span>teacher era</span></span>
+                <span class="face f-right"><b><i class="ico ico-teacher" aria-hidden="true"></i></b><span>teacher era</span></span>
                 <span class="face f-back"><span>so many "ohh, i get it now!" moments ♡</span></span>
-                <span class="face f-left"><b>✏️</b><span>teaching</span></span>
+                <span class="face f-left"><b><i class="ico ico-pen" aria-hidden="true"></i></b><span>teaching</span></span>
             </span>
         </button>
         <button class="stat cube-wrap" type="button" aria-label="first BSCS semester. click to roll the cube">
             <span class="cube" aria-hidden="true">
                 <span class="face f-front"><b class="num" data-count>01st</b><span>BSCS Semester</span></span>
-                <span class="face f-right"><b>💻</b><span>semester one</span></span>
+                <span class="face f-right"><b><i class="ico ico-laptop" aria-hidden="true"></i></b><span>semester one</span></span>
                 <span class="face f-back"><span>seven more to go, let's gooo ✧</span></span>
-                <span class="face f-left"><b>🎀</b><span>BSCS</span></span>
+                <span class="face f-left"><b><i class="ico ico-bow" aria-hidden="true"></i></b><span>BSCS</span></span>
             </span>
         </button>
     </div>
@@ -228,7 +227,7 @@ setTimeout(function () {
                         <li class="leaf">
                             <div class="leaf-front">
                                 <small>01 / MATRICULATION</small>
-                                <h3>Matriculation 🎓</h3>
+                                <h3>Matriculation <i class="ico ico-grad" aria-hidden="true"></i></h3>
                                 <p>Islamabad College for Girls (ICG), F-6/2, Islamabad. where the whole story starts ✦</p>
                             </div>
                             <div class="leaf-back" aria-hidden="true"><span>chapter one: done ♡</span></div>
@@ -236,18 +235,18 @@ setTimeout(function () {
                         <li class="leaf">
                             <div class="leaf-front">
                                 <small>02 / INTERMEDIATE</small>
-                                <h3>Intermediate (FSc) 📚</h3>
+                                <h3>Intermediate (FSc) <i class="ico ico-books" aria-hidden="true"></i></h3>
                                 <p>also at ICG, F-6/2: same halls, bigger books ✧</p>
                             </div>
-                            <div class="leaf-back" aria-hidden="true"><span>chapter two: done 🎀</span></div>
+                            <div class="leaf-back" aria-hidden="true"><span>chapter two: done <i class="ico ico-bow" aria-hidden="true"></i></span></div>
                         </li>
                         <li class="leaf">
                             <div class="leaf-front">
                                 <small>03 / NOW</small>
-                                <h3>BS Computer Science 💻</h3>
+                                <h3>BS Computer Science <i class="ico ico-laptop" aria-hidden="true"></i></h3>
                                 <p>Air University, Islamabad: semester 01. loops, logic and my first real lines of C++.</p>
                             </div>
-                            <div class="leaf-back" aria-hidden="true"><span>chapter three: in progress… 💀</span></div>
+                            <div class="leaf-back" aria-hidden="true"><span>chapter three: in progress… <i class="ico ico-skull" aria-hidden="true"></i></span></div>
                         </li>
                         <li class="leaf leaf-last">
                             <div class="leaf-front">
@@ -280,7 +279,7 @@ setTimeout(function () {
                     <path d="M60 370 q 120 -30 240 0 t 240 0"/>
                     <path d="M700 330 a 30 30 0 1 0 1 0 M712 300 q 8 -14 22 -12"/>
                 </svg>
-                <div class="experience-icon" aria-hidden="true">👩🏻‍🏫</div>
+                <div class="experience-icon" aria-hidden="true"><i class="ico ico-teacher" aria-hidden="true"></i></div>
                 <div class="chalk-text">
                     <small>TEACHING</small>
                     <h3>Two years at the front of the room</h3>
@@ -298,8 +297,8 @@ setTimeout(function () {
                     <li>✦ explain it one way, then two more ways</li>
                     <li>♡ patience is a superpower</li>
                     <li>✧ confidence comes from showing up</li>
-                    <li>💀 being organised saves the day</li>
-                    <li>🎀 listening is half of teaching</li>
+                    <li><i class="ico ico-skull" aria-hidden="true"></i> being organised saves the day</li>
+                    <li><i class="ico ico-bow" aria-hidden="true"></i> listening is half of teaching</li>
                 </ul>
             </div>
         </div>
@@ -339,11 +338,11 @@ setTimeout(function () {
             <p class="section-label">A FEW OF MY FAVOURITE THINGS</p>
             <h2 class="section-title" id="loves-title">Little Things I <span>Love</span></h2>
             <ul class="polaroids">
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #1"><span class="pic" aria-hidden="true">🖤</span><span class="cap">TODO(aiman): favourite thing #1</span></li>
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #2"><span class="pic" aria-hidden="true">🎀</span><span class="cap">TODO(aiman): favourite thing #2</span></li>
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #3"><span class="pic" aria-hidden="true">💀</span><span class="cap">TODO(aiman): favourite thing #3</span></li>
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #4"><span class="pic" aria-hidden="true">🦇</span><span class="cap">TODO(aiman): favourite thing #4</span></li>
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #5"><span class="pic" aria-hidden="true">🌙</span><span class="cap">TODO(aiman): favourite thing #5</span></li>
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #1"><span class="pic" aria-hidden="true"><i class="ico ico-heart" aria-hidden="true"></i></span><span class="cap">TODO(aiman): favourite thing #1</span></li>
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #2"><span class="pic" aria-hidden="true"><i class="ico ico-bow" aria-hidden="true"></i></span><span class="cap">TODO(aiman): favourite thing #2</span></li>
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #3"><span class="pic" aria-hidden="true"><i class="ico ico-skull" aria-hidden="true"></i></span><span class="cap">TODO(aiman): favourite thing #3</span></li>
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #4"><span class="pic" aria-hidden="true"><i class="ico ico-bat" aria-hidden="true"></i></span><span class="cap">TODO(aiman): favourite thing #4</span></li>
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #5"><span class="pic" aria-hidden="true"><i class="ico ico-moon" aria-hidden="true"></i></span><span class="cap">TODO(aiman): favourite thing #5</span></li>
                 <li class="polaroid" data-todo="TODO(aiman): favourite thing #6"><span class="pic" aria-hidden="true">✦</span><span class="cap">TODO(aiman): favourite thing #6</span></li>
             </ul>
         </div>
@@ -393,17 +392,17 @@ setTimeout(function () {
                 <h2 id="contact-title">Let's Create Something<br>Beautiful Together!</h2>
                 <p>every great journey starts with a little courage and a big dream.</p>
                 <div class="contact-links">
-                    <a href="mailto:aimanmalik4400@gmail.com" class="button say-hello" aria-label="email aiman at aimanmalik4400@gmail.com">Say Hello ♡</a>
-                    <a href="https://www.instagram.com/aim.an9110/" class="button ghost" target="_blank" rel="noopener" aria-label="aiman on instagram, @aim.an9110 (opens in a new tab)">instagram @aim.an9110 ✦</a>
+                    <a href="mailto:aimanmalik4400@gmail.com" class="button say-hello" aria-label="Say Hello ♡: email aiman at aimanmalik4400@gmail.com">Say Hello ♡</a>
+                    <a href="https://www.instagram.com/aim.an9110/" class="button ghost" target="_blank" rel="noopener" aria-label="instagram @aim.an9110 ✦: aiman on instagram (opens in a new tab)">instagram @aim.an9110 ✦</a>
                 </div>
                 <p class="contact-plain">aimanmalik4400@gmail.com</p>
             </div>
             <div class="env-front" aria-hidden="true"><span>to: you ♡</span></div>
-            <div class="env-flap" aria-hidden="true"><i>🖤</i></div>
+            <div class="env-flap" aria-hidden="true"><i><i class="ico ico-heart" aria-hidden="true"></i></i></div>
         </div>
     </div>
 
-    <div class="stars" aria-hidden="true">✧ 🖤 ✦</div>
+    <div class="stars" aria-hidden="true">✧ <i class="ico ico-heart" aria-hidden="true"></i> ✦</div>
 
 </section>
 
@@ -412,28 +411,28 @@ setTimeout(function () {
 
 <!-- PET DOCK: keyboard-friendly kuromi actions + treat tray + hearts meter -->
 <div class="pet-dock">
-    <button class="pet-toggle" type="button" aria-expanded="false" aria-controls="pet-panel"><span aria-hidden="true">🖤</span> pet kuromi</button>
+    <button class="pet-toggle" type="button" aria-expanded="false" aria-controls="pet-panel"><span aria-hidden="true"><i class="ico ico-heart" aria-hidden="true"></i></span> pet kuromi</button>
     <div class="pet-panel" id="pet-panel" hidden>
         <p class="pet-state">kuromi is <b>idle</b></p>
         <div class="hearts-meter" role="meter" aria-label="kuromi happiness" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i></i></div>
         <p class="tray-label">drag a treat to her (or press one):</p>
         <div class="treats">
-            <button class="treat" type="button" data-treat="🍓" aria-label="feed kuromi a strawberry">🍓</button>
-            <button class="treat" type="button" data-treat="🍰" aria-label="feed kuromi cake">🍰</button>
-            <button class="treat" type="button" data-treat="🍙" aria-label="feed kuromi an onigiri">🍙</button>
+            <button class="treat" type="button" data-treat="strawberry" aria-label="feed kuromi a strawberry"><i class="ico ico-strawberry" aria-hidden="true"></i></button>
+            <button class="treat" type="button" data-treat="cake" aria-label="feed kuromi cake"><i class="ico ico-cake" aria-hidden="true"></i></button>
+            <button class="treat" type="button" data-treat="onigiri" aria-label="feed kuromi an onigiri"><i class="ico ico-onigiri" aria-hidden="true"></i></button>
         </div>
         <div class="pet-actions">
             <button type="button" data-act="pat">pat ♡</button>
             <button type="button" data-act="wake">wake up</button>
             <button type="button" data-act="hop">hop!</button>
-            <button type="button" data-act="game">catch game 🎮</button>
+            <button type="button" data-act="game">catch game <i class="ico ico-game" aria-hidden="true"></i></button>
         </div>
     </div>
 </div>
 
 <!-- CATCH GAME HUD -->
 <div class="game-hud" hidden>
-    <span>⏱ <b class="g-time">30</b>s</span>
+    <span><i class="ico ico-timer" aria-hidden="true"></i> <b class="g-time">30</b>s</span>
     <span>score <b class="g-score">0</b></span>
     <span>combo <b class="g-combo">x1</b></span>
     <button type="button" class="g-quit" aria-label="quit game">✕</button>
@@ -449,7 +448,7 @@ setTimeout(function () {
 </div>
 
 <!-- STICKER BOOK -->
-<button class="sticker-tab" type="button" aria-expanded="false" aria-controls="sticker-book"><span aria-hidden="true">📒</span><span class="sr-only">sticker book</span> <b class="sticker-count">0</b></button>
+<button class="sticker-tab" type="button" aria-expanded="false" aria-controls="sticker-book"><span aria-hidden="true"><i class="ico ico-book" aria-hidden="true"></i></span><span class="sr-only">sticker book</span> <b class="sticker-count">0</b></button>
 <aside class="sticker-book" id="sticker-book" aria-label="sticker book" hidden>
     <h2>sticker book ✦</h2>
     <p class="sb-help">find hidden stickers around the page. drag a found one onto the page (or press it to drop it in view).</p>
@@ -462,8 +461,8 @@ setTimeout(function () {
 <ul class="ctx-menu" role="menu" hidden>
     <li role="none"><button role="menuitem" type="button" data-ctx="copy">♡ copy link to this section</button></li>
     <li role="none"><button role="menuitem" type="button" data-ctx="xray">✦ toggle x-ray</button></li>
-    <li role="none"><button role="menuitem" type="button" data-ctx="bats">💀 summon bats</button></li>
-    <li role="none"><button role="menuitem" type="button" data-ctx="terminal">🎀 open terminal</button></li>
+    <li role="none"><button role="menuitem" type="button" data-ctx="bats"><i class="ico ico-skull" aria-hidden="true"></i> summon bats</button></li>
+    <li role="none"><button role="menuitem" type="button" data-ctx="terminal"><i class="ico ico-bow" aria-hidden="true"></i> open terminal</button></li>
     <li role="none" class="ctx-hint">native menu: hold shift</li>
 </ul>
 
@@ -490,13 +489,13 @@ setTimeout(function () {
     <p class="presence"></p>
     <button class="ach-ring" type="button"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="arc" cx="18" cy="18" r="15"/></svg><span>secrets found: <b class="ach-count">0 / 15</b></span></button>
     <p class="footer-links">
-        <a href="mailto:aimanmalik4400@gmail.com" aria-label="email aiman">aimanmalik4400@gmail.com</a>
+        <a href="mailto:aimanmalik4400@gmail.com" aria-label="aimanmalik4400@gmail.com: email aiman">aimanmalik4400@gmail.com</a>
         <span aria-hidden="true">·</span>
-        <a href="https://www.instagram.com/aim.an9110/" target="_blank" rel="noopener" aria-label="aiman on instagram (opens in a new tab)">@aim.an9110</a>
+        <a href="https://www.instagram.com/aim.an9110/" target="_blank" rel="noopener" aria-label="@aim.an9110: aiman on instagram (opens in a new tab)">@aim.an9110</a>
     </p>
-    <div class="footer-kuromi" aria-hidden="true"><img src="kuromi.png" alt="" width="70" height="80"><span class="zzz"><i>z</i><i>Z</i><i>z</i></span></div>
+    <div class="footer-kuromi" aria-hidden="true"><img src="kuromi-sm.webp" alt="" width="70" height="64"><span class="zzz"><i>z</i><i>Z</i><i>z</i></span></div>
     <p class="secret-hint">psst… press <b>?</b> for secrets, <b>`</b> for a terminal, or type <b>kuromi</b> ♡</p>
-    <img class="print-kuromi" src="kuromi.png" alt="" width="60" height="70">
+    <img class="print-kuromi" loading="lazy" src="kuromi.png" alt="" width="60" height="55">
 </footer>
 
 <p class="module-note" role="note">✦ the static version is showing. for the full 3D magic, open this page through a local server (e.g. <code>npx serve</code>) or the live site ♡</p>

@@ -53,40 +53,41 @@ if (loader) {
         const check = () => jobs.get(k) ? r() : setTimeout(check, 60);
         check();
     })));
-    Promise.race([waitAll(), new Promise(r => setTimeout(r, 3500))])
-        .then(() => setTimeout(hide, reduce ? 0 : Math.max(0, 900 - (performance.now() - t0))));
+    Promise.race([waitAll(), new Promise(r => setTimeout(r, 2200))])
+        .then(() => setTimeout(hide, reduce ? 0 : Math.max(0, 500 - (performance.now() - t0))));
 } else queueMicrotask(() => emit('loaded'));
 
-/* ---------- boot everything ---------- */
+/* ---------- boot: critical first, then small chunks that yield to the main thread ---------- */
+const yieldToMain = () => new Promise(r => (window.scheduler?.yield ? scheduler.yield().then(r) : setTimeout(r, 0)));
+const idle = () => new Promise(r => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 1200 }) : setTimeout(r, 60)));
+initSettings();      /* theme before first paint-ish */
 initNav();
-initSky();
-initRibbons();
-initDepth();
 initHero();
 initTyping();
-initCountUps();
-initTilt('.journey-box');
-initMagnetic();
-initTrail();
-initTaps();
-initParty();
-initBats();
-initKuromi();
-initThreeD();
-initScrollFx();
-initSettings();
-initPet();
-initGame();
-initPlayground();
-const book = initStickers();
-on('stickers-open', () => book.open());
-initAchievements();
-initTerminal();
-initMeta();
 initReveal(', .lanyard, .book-stage, .chalk-stage, .globe-stage, .envelope-stage');
 
-/* lazy 3D hero once the loader is gone and the hero is visible */
-on('loaded', () => {
+const chunks = [
+    () => { initSky(); initRibbons(); },
+    () => { initDepth(); initCountUps(); initTilt('.journey-box'); initMagnetic(); },
+    () => { initTrail(); initTaps(); initParty(); initBats(); initKuromi(); },
+    () => initThreeD(),
+    () => initScrollFx(),
+    () => { initPet(); initGame(); },
+    () => { initPlayground(); const book = initStickers(); on('stickers-open', () => book.open()); },
+    () => { initAchievements(); initTerminal(); },
+    () => initMeta()
+];
+(async () => {
+    await yieldToMain();
+    for (const c of chunks) { try { c(); } catch (e) { console.error(e); } await yieldToMain(); }
+    remeasure();
+})();
+
+/* lazy 3D hero: after the loader, while the hero is visible, and (on touch devices) after the first interaction */
+const coarse = matchMedia('(pointer: coarse)').matches;
+on('loaded', async () => {
+    if (coarse) await new Promise(r => ['pointerdown', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, r, { once: true, passive: true })));
+    await idle();
     const io = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
@@ -96,4 +97,3 @@ on('loaded', () => {
 });
 
 on('kuromi-caught', n => { if (n === 5) kuromiParty('catch'); });
-remeasure();

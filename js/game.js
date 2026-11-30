@@ -1,4 +1,4 @@
-/* game.js — opt-in 30s "catch kuromi" mini-game: HUD, combo, speed-up, local high score, pookie rank 🎮 */
+/* game.js — opt-in 30s "catch kuromi" mini-game: HUD, combo, speed-up, local high score, pookie rank */
 import { $, rand, store, on, emit, toast, blip, burst, centerOf, reduce } from './core.js';
 import { K, jump, pickSpot, say } from './kuromi.js';
 
@@ -30,7 +30,7 @@ export function initGame() {
         document.documentElement.classList.add('gaming');
         K.el.classList.add('show');
         toast('catch kuromi! 30 seconds, go go go ✦');
-        say('you\'ll never catch me 💀');
+        say('you\'ll never catch me :skull:');
         K.el.focus({ preventScroll: true });
         timer = setInterval(() => {
             left--; tEl.textContent = left;
@@ -69,7 +69,7 @@ export function initGame() {
         score += combo;
         sEl.textContent = score; cEl.textContent = 'x' + combo;
         const [x, y] = centerOf(K.el);
-        burst(x, y, 6 + combo * 2, ['♡', '💀', '✦'], 30, 80);
+        burst(x, y, 6 + combo * 2, ['♡', ':skull:', '✦'], 30, 80);
         blip('catch');
         emit('kuromi-caught-game', score);
         nextHop();

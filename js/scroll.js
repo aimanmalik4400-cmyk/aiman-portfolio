@@ -1,5 +1,5 @@
 /* scroll.js — nav, progress, reveals, ribbons, floaties, hero parallax, section tilt ✦ */
-import { $, $$, rand, pick, clamp, reduce, fine, mobile, ptr, scr, tick, track, vTop, on, emit, burst, toast, scrollToEl, scrollToY, blip } from './core.js';
+import { $, $$, rich, rand, pick, clamp, reduce, fine, mobile, ptr, scr, tick, track, vTop, on, emit, burst, toast, scrollToEl, scrollToY, blip } from './core.js';
 
 /* ---------- nav: glass, mobile menu, active link, smooth links ---------- */
 export function initNav() {
@@ -91,14 +91,14 @@ export function initSky() {
     if (reduce) return;
     const wrap = $('.floaties');
     const count = mobile() ? 10 : 18;
-    const goodies = ['🦇', '💀', '🎀', '♡', '✦', '🖤', '💜', '🌙', '✧', '♡'];
+    const goodies = [':bat:', ':skull:', ':bow:', '♡', '✦', ':heart:', ':lheart:', ':moon:', '✧', '♡'];
     for (let i = 0; i < count; i++) {
         const d = rand(0.15, 1);
         const el = document.createElement('div');
         el.className = 'floaty';
         const inner = document.createElement(i % 6 === 0 ? 'img' : 'span');
-        if (i % 6 === 0) { inner.src = 'kuromi.png'; inner.alt = ''; inner.style.width = (26 + d * 46) + 'px'; }
-        else { inner.textContent = pick(goodies); inner.style.fontSize = (12 + d * 26) + 'px'; }
+        if (i % 6 === 0) { inner.src = 'kuromi-xs.webp'; inner.alt = ''; inner.style.width = (26 + d * 46) + 'px'; }
+        else { inner.innerHTML = rich(pick(goodies)); inner.style.fontSize = (12 + d * 26) + 'px'; }
         el.appendChild(inner);
         el.style.opacity = (0.22 + d * 0.5).toFixed(2);
         if (d < 0.45) el.style.filter = `blur(${((0.45 - d) * 5).toFixed(1)}px)`;
@@ -107,7 +107,12 @@ export function initSky() {
         wrap.appendChild(el);
         floaties.push({ el, d, x: rand(2, 94), base: rand(0, innerHeight + 300), gx: null, gy: null });
     }
+    let key = '';
     tick(() => {
+        /* skip the whole loop when scroll + smoothed pointer haven't moved (and nobody is gathering into a heart) */
+        const k = scr.y + '|' + ptr.sx.toFixed(3) + '|' + ptr.sy.toFixed(3);
+        if (k === key && !floaties.some(f => f.gx != null || f.k)) return;
+        key = k;
         const H = scr.vh + 300, ox = ptr.sx - 0.5, oy = ptr.sy - 0.5, vw = scr.vw;
         for (const f of floaties) {
             let x = f.x / 100 * vw + ox * -60 * f.d;
@@ -121,12 +126,12 @@ export function initSky() {
 
 /* ---------- ribbons that speed up with scroll velocity ---------- */
 export function initRibbons() {
-    const words = ['✦ CURIOUS STUDENT', '♡ FUTURE COMPUTER SCIENTIST', '💀 LITTLE DEVIL ENERGY',
-        '🎀 CERTIFIED POOKIE', '✧ C++ ERA', '🖤 PATIENT TEACHER', '🦇 GOTH GIRL CODING'];
+    const words = ['✦ CURIOUS STUDENT', '♡ FUTURE COMPUTER SCIENTIST', ':skull: LITTLE DEVIL ENERGY',
+        ':bow: CERTIFIED POOKIE', '✧ C++ ERA', ':heart: PATIENT TEACHER', ':bat: GOTH GIRL CODING'];
     const tracks = $$('.ribbon-track');
     tracks.forEach((t, i) => {
         const w = i % 2 ? [...words].reverse() : words;
-        const set = Array(3).fill(w.map(x => `<span>${x}</span>`).join('')).join('');
+        const set = Array(3).fill(w.map(x => `<span>${rich(x)}</span>`).join('')).join('');
         t.innerHTML = set + set;
     });
     let halves = [];
@@ -153,10 +158,13 @@ export function initRibbons() {
 
 /* ---------- spotlight + gentle section tilt ---------- */
 export function initDepth() {
-    const root = document.documentElement.style;
+    const spot = $('.spotlight').style;
+    let lx = -1, ly = -1;
     if (fine) tick(() => {
-        root.setProperty('--mx', ptr.x.toFixed(0) + 'px');
-        root.setProperty('--my', ptr.y.toFixed(0) + 'px');
+        if (ptr.x === lx && ptr.y === ly) return;
+        lx = ptr.x; ly = ptr.y;
+        spot.setProperty('--mx', lx.toFixed(0) + 'px');
+        spot.setProperty('--my', ly.toFixed(0) + 'px');
     });
     if (reduce) return;
     const els = $$('[data-tilt-scroll]');
@@ -173,10 +181,13 @@ export function initDepth() {
 /* ---------- hero: mouse parallax, 3D scroll-out, card flip ---------- */
 export function initHero() {
     const heroText = $('.hero-text'), heroCard = $('.hero-card'), cardInner = $('.card-inner'), heroK = $('.hero-kuromi');
-    let flipStart = -1;
+    let flipStart = -1, key = '';
     if (!reduce) tick(now => {
         const sy = scr.y, vh = scr.vh;
         if (sy > vh * 1.6) return;
+        const k = sy + '|' + ptr.sx.toFixed(3) + '|' + ptr.sy.toFixed(3);
+        if (k === key && flipStart < 0) return;
+        key = k;
         const ox = ptr.sx - 0.5, oy = ptr.sy - 0.5, hp = clamp(sy / vh, 0, 1.5);
         heroText.style.translate = `${(ox * -24).toFixed(1)}px ${(oy * -18 + sy * 0.25).toFixed(1)}px`;
         heroK.style.translate = `${(ox * 50).toFixed(1)}px ${(oy * 35 + sy * 0.45).toFixed(1)}px`;
@@ -193,10 +204,10 @@ export function initHero() {
     });
     cardInner.addEventListener('click', () => {
         const r = cardInner.getBoundingClientRect();
-        burst(r.left + r.width / 2, r.top + r.height / 2, 14, ['♡', '🖤', '🎀', '✦'], 60, 140);
+        burst(r.left + r.width / 2, r.top + r.height / 2, 14, ['♡', ':heart:', ':bow:', '✦'], 60, 140);
         blip('pop');
         if (!reduce) flipStart = performance.now();
-        toast(pick(['pookie mode: ON 🎀', 'you found a cutie ♡', 'boo! 💀', 'certified pookie 🖤']));
+        toast(pick(['pookie mode: ON :bow:', 'you found a cutie ♡', 'boo! :skull:', 'certified pookie :heart:']));
         emit('card-flip');
     });
 }

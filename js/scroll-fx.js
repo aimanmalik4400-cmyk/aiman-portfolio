@@ -1,6 +1,6 @@
 /* scroll-fx.js — §3: letter scatter, portal wipe, warp streaks, polaroid band, kuromi path,
-   odometer, velocity juice, running progress kuromi, the night ending 🌙 */
-import { $, $$, rand, pick, clamp, reduce, mobile, ptr, scr, tick, track, on, emit, toast, blip } from './core.js';
+   odometer, velocity juice, running progress kuromi, the night ending */
+import { $, $$, icon, rand, pick, clamp, reduce, mobile, ptr, scr, tick, track, on, emit, toast, blip } from './core.js';
 import { floaties } from './scroll.js';
 
 const root = document.documentElement;
@@ -105,9 +105,9 @@ function initBand() {
 /* ---------- dotted kuromi path down the margin, she walks it + leaves footprints ---------- */
 function initPath() {
     const svg = $('.kpath'), path = $('.kpath path');
-    if (!svg || reduce) return;
+    if (!svg || reduce || innerWidth < 1100) return; /* the margin path is hidden on narrow screens anyway */
     const walker = document.createElement('img');
-    walker.src = 'kuromi.png'; walker.alt = ''; walker.className = 'path-walker'; walker.setAttribute('aria-hidden', 'true');
+    walker.src = 'kuromi-sm.webp'; walker.alt = ''; walker.className = 'path-walker'; walker.setAttribute('aria-hidden', 'true');
     document.body.appendChild(walker);
     let len = 0;
     const build = () => {
@@ -130,7 +130,7 @@ function initPath() {
         if (Math.abs(l - lastPrint) > 46) {
             lastPrint = l;
             const f = document.createElement('span');
-            f.className = 'footprint'; f.textContent = '🐾'; f.setAttribute('aria-hidden', 'true');
+            f.className = 'footprint'; f.innerHTML = icon('paw'); f.setAttribute('aria-hidden', 'true');
             f.style.left = (pt.x - 5 + (Math.round(l / 46) % 2 ? 6 : -6)) + 'px'; f.style.top = pt.y + 'px';
             document.body.appendChild(f);
             setTimeout(() => f.remove(), 2600);
@@ -143,9 +143,9 @@ function initPath() {
 export const odo = { meters: 0 };
 function initOdometer() {
     const b = $('.odometer b');
-    const MILESTONES = [[10, 'you scrolled 10 m ✦ a whole classroom!'], [42, '42 m: the answer to everything 💀'],
-        [90, '≈90 m: the height of the Faisal Mosque minarets 🌙'], [100, '100 m scrolled. olympic sprinter energy 🏃‍♀️'],
-        [250, '250 m… are you okay? drink water ♡'], [500, '500 m. you deserve a kuromi medal 🏅']];
+    const MILESTONES = [[10, 'you scrolled 10 m ✦ a whole classroom!'], [42, '42 m: the answer to everything :skull:'],
+        [90, '≈90 m: the height of the Faisal Mosque minarets :moon:'], [100, '100 m scrolled. olympic sprinter energy :run:'],
+        [250, '250 m… are you okay? drink water ♡'], [500, '500 m. you deserve a kuromi medal :medal:']];
     let last = scrollY, hit = 0;
     on('scroll', () => {
         const d = Math.abs(scrollY - last); last = scrollY;
@@ -163,21 +163,24 @@ function initOdometer() {
 function initJuice() {
     if (reduce) return;
     let s = 0, sv = 0;
+    /* vars live on the few headings that use them, never on :root (that would restyle the whole page) */
+    const els = $$('.section-title, .hero h1, .letter h2');
+    const set = (sk, ab) => els.forEach(e => { e.style.setProperty('--skew', sk); e.style.setProperty('--ab', ab); });
     tick(() => {
         const target = clamp(scr.vel * 0.12, -7, 7);
         sv += (target - s) * 0.18; sv *= 0.72; s += sv;
-        if (Math.abs(s) < 0.01 && Math.abs(target) < 0.01) { if (s) { s = 0; root.style.setProperty('--skew', 0); root.style.setProperty('--ab', 0); } return; }
-        root.style.setProperty('--skew', s.toFixed(2));
-        root.style.setProperty('--ab', (Math.abs(s) * 0.4).toFixed(2));
+        if (Math.abs(s) < 0.01 && Math.abs(target) < 0.01) { if (s) { s = 0; set(0, 0); } return; }
+        set(s.toFixed(2), (Math.abs(s) * 0.4).toFixed(2));
     });
 }
 
 /* ---------- kuromi runs along the top edge ---------- */
 function initRunner() {
     const bar = $('.scroll-progress'), runner = $('.runner');
-    let stopT;
+    let stopT, lastP = '';
     tick(() => {
-        bar.style.setProperty('--p', scr.p.toFixed(4));
+        const p = scr.p.toFixed(4);
+        if (p !== lastP) { lastP = p; bar.style.setProperty('--p', p); }
         if (Math.abs(scr.vel) > 0.5) {
             bar.style.setProperty('--dir', scr.vel > 0 ? -1 : 1);
             if (!reduce) runner.classList.add('running');
@@ -189,11 +192,12 @@ function initRunner() {
 
 /* ---------- the ending: night sky, floaties form a heart, footer kuromi falls asleep ---------- */
 function initEnding() {
-    let ended = false;
+    let ended = false, lastNight = '';
     const heartPt = (t, cx, cy, s) => [cx + s * 16 * Math.sin(t) ** 3, cy - s * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))];
     tick(() => {
         const end = scr.max - scr.y < 40;
-        root.style.setProperty('--night', clamp(1 - (scr.max - scr.y) / (scr.vh * 0.8), 0, 1).toFixed(3));
+        const n = clamp(1 - (scr.max - scr.y) / (scr.vh * 0.8), 0, 1).toFixed(2);
+        if (n !== lastNight) { lastNight = n; document.body.style.setProperty('--night', n); }
         if (end === ended) return;
         ended = end;
         const cx = innerWidth / 2, cy = innerHeight * 0.38, sc = Math.min(innerWidth, 700) / 48;
