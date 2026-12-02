@@ -4,14 +4,14 @@ import { kuromiParty, summonBat } from './fun.js';
 import { toggleTheme } from './settings.js';
 import { LIST, ach } from './achievements.js';
 
-const SECTIONS = ['intro', 'about', 'education', 'experience', 'learning', 'loves', 'skills', 'contact'];
+const SECTIONS = ['intro', 'about', 'education', 'experience', 'learning', 'loves', 'desk', 'skills', 'contact'];
 const FILES = {
     'about.txt': 'aiman malik ♡ 19. first-semester BSCS @ Air University, Islamabad.\n~2 years of teaching. goth-cute. learning C++ one semicolon at a time.',
     'skills.txt': 'communication · teaching · time management · teamwork\ncreativity · problem solving · C++ learning · adaptability',
     'hello.cpp': '#include <iostream>\nint main() { std::cout << "Hello, World! ♡"; }',
     'contact.txt': 'email: aimanmalik4400@gmail.com\ninstagram: @aim.an9110 (https://www.instagram.com/aim.an9110/)'
 };
-const CMDS = ['help', 'whoami', 'ls', 'cd', 'cat', 'g++', 'sudo', 'kuromi', 'bats', 'theme', 'game', 'xray', 'stickers', 'achievements', 'contact', 'socials', 'clear', 'exit', 'rm', 'date', 'echo'];
+const CMDS = ['help', 'whoami', 'aiman', 'ls', 'cd', 'cat', 'g++', 'sudo', 'kuromi', 'bats', 'theme', 'radio', 'fortune', 'game', 'xray', 'stickers', 'achievements', 'contact', 'socials', 'clear', 'exit', 'rm', 'date', 'echo'];
 
 export function initTerminal() {
     const win = document.createElement('div');
@@ -83,8 +83,15 @@ export function initTerminal() {
         const arg = args.join(' ');
         blip('click');
         switch (cmd) {
-            case 'help': print('commands:\n  whoami · ls · cd <section> · cat <file> · g++ hello.cpp && ./a.out\n  sudo hire aiman · kuromi · bats · theme · game · xray · stickers\n  achievements · contact · socials · date · echo · clear · exit'); break;
+            case 'help': print('commands:\n  whoami · aiman · ls · cd <section> · cat <file> · g++ hello.cpp && ./a.out\n  sudo hire aiman · kuromi · bats · theme · radio · fortune · game · xray\n  stickers · achievements · contact · socials · date · echo · clear · exit'); break;
             case 'whoami': print('a curious visitor ♡ (and aiman is a first-semester CS student who used to teach)'); break;
+            case 'aiman': print('✦ Aiman Malik · 19 · BSCS Sem 01 @ Air University, Islamabad\n♡ ~2 yrs teaching · C++ learner · goth-cute sketchbook keeper'); break;
+            case 'radio': emit('radio-toggle'); print('♪ toggled lo-fi study radio ✦'); break;
+            case 'fortune': {
+                const f = ['your next C++ build will compile on the first try ✦', 'chai + patience solves 99% of bugs ♡', 'kuromi approves of your energy today ✧', 'a tiny break now = 2x focus after ☾'];
+                print(':moon: ' + f[Math.floor(Math.random() * f.length)], 'ok');
+                break;
+            }
             case 'ls': print(SECTIONS.map(s => s + '/').join('  ') + '\n' + Object.keys(FILES).join('  ')); break;
             case 'cd': {
                 const s = arg.replace(/[/~.]/g, '') || 'intro';

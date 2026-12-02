@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/effects.css">
 <link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/portrait.css">
+<link rel="stylesheet" href="css/widgets.css">
 <link rel="stylesheet" href="css/print.css" media="print">
 <script type="module" src="js/main.js"></script>
 <script>
@@ -80,6 +82,7 @@ setTimeout(function () {
             <li><a href="#experience">Experience</a></li>
             <li><a href="#learning">Learning</a></li>
             <li><a href="#loves">Loves</a></li>
+            <li><a href="#desk">Desk</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -113,15 +116,33 @@ setTimeout(function () {
         <a href="#about" class="button">Discover My World ♡</a>
     </div>
 
-    <div class="hero-card">
-        <button class="card-inner" type="button" aria-label="flip the kuromi card">
-            <span class="orbit" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i></span>
-            <img class="card-kuromi" src="kuromi-sm.webp" alt="" width="216" height="198">
-            <span class="heart" aria-hidden="true"><i class="ico ico-heart" aria-hidden="true"></i></span>
-            <span class="sticker s1" aria-hidden="true">certified pookie <i class="ico ico-bow" aria-hidden="true"></i></span>
-            <span class="sticker s2" aria-hidden="true">little devil ✦</span>
-            <span class="sticker s3" aria-hidden="true">C++ era <i class="ico ico-laptop" aria-hidden="true"></i></span>
-        </button>
+    <div class="hero-card portrait-stage">
+        <div class="portrait-card" tabindex="0" role="button" aria-label="interact with aiman's portrait card">
+            <div class="portrait-face portrait-front">
+                <div class="portrait-aura" aria-hidden="true"></div>
+                <div class="portrait-foil" aria-hidden="true"></div>
+                <span class="orbit" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i></span>
+                <img class="portrait-img" src="aiman-cutout.webp" alt="Aiman Malik making a peace sign" width="372" height="760">
+                <img class="portrait-kuromi-peek" src="kuromi-sm.webp" alt="" aria-hidden="true" width="84" height="77">
+                <span class="portrait-bubble" aria-live="polite"></span>
+                <span class="sticker s1" aria-hidden="true">certified pookie <i class="ico ico-bow"></i></span>
+                <span class="sticker s2" aria-hidden="true">peace &amp; C++ ✦</span>
+                <span class="sticker s3" aria-hidden="true">BSCS '26 <i class="ico ico-laptop"></i></span>
+            </div>
+            <div class="portrait-face portrait-back">
+                <img class="pb-kuromi" src="kuromi-sm.webp" alt="" aria-hidden="true" width="72" height="66">
+                <h3>Aiman Malik</h3>
+                <p class="pb-role">BSCS Sem 01 · Air University</p>
+                <ul class="pb-stats">
+                    <li><b>Location</b><span>Islamabad, PK</span></li>
+                    <li><b>Experience</b><span>2+ yrs Teaching</span></li>
+                    <li><b>Current Era</b><span>C++ &amp; Sketchbooks</span></li>
+                    <li><b>Spirit Mascot</b><span>Kuromi ♡</span></li>
+                </ul>
+                <p class="pb-hint">click flip button or press R to flip back ↻</p>
+            </div>
+        </div>
+        <button class="portrait-flip-btn button ghost" type="button">flip card ↻</button>
     </div>
 
 </section>
@@ -166,7 +187,7 @@ setTimeout(function () {
                     <span class="id-face id-front" aria-hidden="true">
                         <span class="id-clip"></span>
                         <span class="id-uni">AIR UNIVERSITY</span>
-                        <span class="id-photo"><img src="kuromi-sm.webp" alt="" width="70" height="64"></span>
+                        <span class="id-photo"><img src="aiman-cutout-sm.webp" alt="Aiman Malik" width="76" height="76"></span>
                         <span class="id-name">Aiman Malik</span>
                         <span class="id-row"><b>BSCS</b> · Semester 01</span>
                         <span class="id-num">ID: pookie-001</span>
@@ -338,14 +359,82 @@ setTimeout(function () {
             <p class="section-label">A FEW OF MY FAVOURITE THINGS</p>
             <h2 class="section-title" id="loves-title">Little Things I <span>Love</span></h2>
             <ul class="polaroids">
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #1"><span class="pic" aria-hidden="true"><i class="ico ico-heart" aria-hidden="true"></i></span><span class="cap">TODO(aiman): favourite thing #1</span></li>
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #2"><span class="pic" aria-hidden="true"><i class="ico ico-bow" aria-hidden="true"></i></span><span class="cap">TODO(aiman): favourite thing #2</span></li>
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #3"><span class="pic" aria-hidden="true"><i class="ico ico-skull" aria-hidden="true"></i></span><span class="cap">TODO(aiman): favourite thing #3</span></li>
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #4"><span class="pic" aria-hidden="true"><i class="ico ico-bat" aria-hidden="true"></i></span><span class="cap">TODO(aiman): favourite thing #4</span></li>
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #5"><span class="pic" aria-hidden="true"><i class="ico ico-moon" aria-hidden="true"></i></span><span class="cap">TODO(aiman): favourite thing #5</span></li>
-                <li class="polaroid" data-todo="TODO(aiman): favourite thing #6"><span class="pic" aria-hidden="true">✦</span><span class="cap">TODO(aiman): favourite thing #6</span></li>
+                <li class="polaroid" data-note="extra cardamom, zero semicolons missing (mostly) ♡"><button class="polaroid-btn" type="button"><span class="pic" aria-hidden="true"><i class="ico ico-heart" aria-hidden="true"></i></span><span class="cap">Late-night chai &amp; C++</span></button></li>
+                <li class="polaroid" data-note="black ribbons, pastel lavender, and a little bit of mischief ✦"><button class="polaroid-btn" type="button"><span class="pic" aria-hidden="true"><i class="ico ico-bow" aria-hidden="true"></i></span><span class="cap">Kuromi &amp; goth-cute bows</span></button></li>
+                <li class="polaroid" data-note="that quiet smile when a student says 'ohhh now it makes sense!'"><button class="polaroid-btn" type="button"><span class="pic" aria-hidden="true"><i class="ico ico-teacher" aria-hidden="true"></i></span><span class="cap">Teaching "aha!" moments</span></button></li>
+                <li class="polaroid" data-note="pink skies over Islamabad after a long lab day ✧"><button class="polaroid-btn" type="button"><span class="pic" aria-hidden="true"><i class="ico ico-moon" aria-hidden="true"></i></span><span class="cap">Margalla Hills sunsets</span></button></li>
+                <li class="polaroid" data-note="doodling margins, serif headings, and cute little UI corners"><button class="polaroid-btn" type="button"><span class="pic" aria-hidden="true"><i class="ico ico-pen" aria-hidden="true"></i></span><span class="cap">Sketchbooks &amp; pretty fonts</span></button></li>
+                <li class="polaroid" data-note="soft rain + synth chords = instant focus mode ☾"><button class="polaroid-btn" type="button"><span class="pic" aria-hidden="true"><i class="ico ico-sound" aria-hidden="true"></i></span><span class="cap">Rainy lo-fi playlists</span></button></li>
             </ul>
         </div>
+    </div>
+</section>
+
+<!-- STUDY DESK: radio, pomodoro, daily fortune, guestbook wall -->
+<section class="desk" id="desk" aria-labelledby="desk-title">
+    <p class="section-label">PULL UP A CHAIR</p>
+    <h2 class="section-title" id="desk-title">Aiman's <span>Study Desk</span></h2>
+
+    <div class="desk-grid">
+        <div class="desk-card radio-card" data-tilt-scroll>
+            <div class="desk-head"><i class="ico ico-sound" aria-hidden="true"></i><h3>Lo-Fi Study Radio</h3></div>
+            <div class="vinyl-wrap">
+                <div class="vinyl-disc" aria-hidden="true"><span>♡</span></div>
+                <div class="radio-meta">
+                    <p class="radio-track-name">Midnight C++</p>
+                    <div class="radio-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+            </div>
+            <div class="radio-controls">
+                <button class="radio-play button" type="button" aria-pressed="false">▶ play</button>
+                <button class="radio-next button ghost" type="button">next ⏭</button>
+                <button class="radio-rain button ghost" type="button" aria-pressed="false">rain: off</button>
+            </div>
+            <label class="radio-vol-wrap"><span>vol</span><input class="radio-vol" type="range" min="0" max="100" value="45" aria-label="radio volume"></label>
+        </div>
+
+        <div class="desk-card pomo-card" data-tilt-scroll>
+            <div class="desk-head"><i class="ico ico-timer" aria-hidden="true"></i><h3>Focus Timer</h3></div>
+            <div class="pomo-mode" role="group" aria-label="timer mode">
+                <button type="button" class="active" data-mode="focus">25m focus</button>
+                <button type="button" data-mode="break">5m pookie break</button>
+            </div>
+            <div class="pomo-time" aria-live="off">25:00</div>
+            <p class="pomo-status">ready to lock in ✦</p>
+            <div class="pomo-controls">
+                <button class="pomo-start button" type="button">start</button>
+                <button class="pomo-reset button ghost" type="button">reset</button>
+            </div>
+        </div>
+
+        <div class="desk-card fortune-card" data-tilt-scroll>
+            <div class="desk-head"><i class="ico ico-moon" aria-hidden="true"></i><h3>Daily Pookie Fortune</h3></div>
+            <div class="fortune-stage">
+                <p class="fortune-text">tap the card to reveal today's goth-cute prophecy ✧</p>
+            </div>
+            <button class="fortune-draw button" type="button">draw fortune ✦</button>
+        </div>
+    </div>
+
+    <div class="guestbook-wall">
+        <div class="gb-header">
+            <h3>Pin a Note to Aiman's Wall ♡</h3>
+            <p>leave a little encouragement, a study tip, or say hi</p>
+        </div>
+        <form class="gb-form">
+            <input class="gb-name" type="text" maxlength="24" placeholder="your name…" aria-label="your name" required>
+            <input class="gb-msg" type="text" maxlength="120" placeholder="leave a cute note for aiman…" aria-label="your message" required>
+            <div class="gb-stamps" role="radiogroup" aria-label="choose a stamp">
+                <button type="button" class="active" data-stamp="heart" aria-pressed="true" aria-label="heart stamp"><i class="ico ico-heart"></i></button>
+                <button type="button" class="button-stamp" data-stamp="bow" aria-pressed="false" aria-label="bow stamp"><i class="ico ico-bow"></i></button>
+                <button type="button" data-stamp="skull" aria-pressed="false" aria-label="skull stamp"><i class="ico ico-skull"></i></button>
+                <button type="button" data-stamp="star" aria-pressed="false" aria-label="star stamp"><i class="ico ico-star"></i></button>
+                <button type="button" data-stamp="moon" aria-pressed="false" aria-label="moon stamp"><i class="ico ico-moon"></i></button>
+                <button type="button" data-stamp="bat" aria-pressed="false" aria-label="bat stamp"><i class="ico ico-bat"></i></button>
+            </div>
+            <button type="submit" class="button">pin note ♡</button>
+        </form>
+        <div class="gb-board" aria-live="polite"></div>
     </div>
 </section>
 
@@ -358,14 +447,14 @@ setTimeout(function () {
 
     <div class="globe-stage" data-sway>
         <ul class="skill-grid" aria-describedby="globe-help">
-            <li><button class="skill" type="button" data-proof="TODO(aiman): proof line for communication">♡ Communication</button></li>
+            <li><button class="skill" type="button" data-proof="turning tricky concepts into clear, friendly steps ♡">♡ Communication</button></li>
             <li><button class="skill" type="button" data-proof="2 yrs of explaining fractions with zero tears ✧">✦ Teaching</button></li>
-            <li><button class="skill" type="button" data-proof="TODO(aiman): proof line for time management">♡ Time Management</button></li>
-            <li><button class="skill" type="button" data-proof="TODO(aiman): proof line for teamwork">✦ Teamwork</button></li>
-            <li><button class="skill" type="button" data-proof="TODO(aiman): proof line for creativity">♡ Creativity</button></li>
-            <li><button class="skill" type="button" data-proof="TODO(aiman): proof line for problem solving">✦ Problem Solving</button></li>
-            <li><button class="skill" type="button" data-proof="TODO(aiman): proof line for C++ learning">♡ C++ Learning</button></li>
-            <li><button class="skill" type="button" data-proof="TODO(aiman): proof line for adaptability">✦ Adaptability</button></li>
+            <li><button class="skill" type="button" data-proof="juggling classes, labs, and chai breaks without dropping the ball">♡ Time Management</button></li>
+            <li><button class="skill" type="button" data-proof="always the one organizing group notes &amp; cheering everyone on">✦ Teamwork</button></li>
+            <li><button class="skill" type="button" data-proof="turning a simple portfolio into a goth-cute little universe">♡ Creativity</button></li>
+            <li><button class="skill" type="button" data-proof="debugging loops step-by-step instead of panicking (mostly)">✦ Problem Solving</button></li>
+            <li><button class="skill" type="button" data-proof="pointers, structs &amp; nested loops — leveling up every lab ✦">♡ C++ Learning</button></li>
+            <li><button class="skill" type="button" data-proof="went from front of the classroom to freshman CS labs in stride">✦ Adaptability</button></li>
         </ul>
     </div>
     <p class="globe-proof" aria-live="polite">click a superpower for proof ✦</p>
@@ -487,7 +576,7 @@ setTimeout(function () {
     <p>Designed with <button class="footer-heart" type="button" aria-label="play a heartbeat">♥</button> by Aiman Malik · © 2026</p>
     <svg class="ecg" viewBox="0 0 300 40" aria-hidden="true"><path d="M0 20 H90 l8 -4 l6 4 h10 l6 -18 l8 34 l6 -16 h14 l6 -6 l8 6 H300"/></svg>
     <p class="presence"></p>
-    <button class="ach-ring" type="button"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="arc" cx="18" cy="18" r="15"/></svg><span>secrets found: <b class="ach-count">0 / 15</b></span></button>
+    <button class="ach-ring" type="button"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="arc" cx="18" cy="18" r="15"/></svg><span>secrets found: <b class="ach-count">0 / 18</b></span></button>
     <p class="footer-links">
         <a href="mailto:aimanmalik4400@gmail.com" aria-label="aimanmalik4400@gmail.com: email aiman">aimanmalik4400@gmail.com</a>
         <span aria-hidden="true">·</span>

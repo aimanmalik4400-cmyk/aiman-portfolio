@@ -14,6 +14,8 @@ import { initSettings } from './settings.js';
 import { initAchievements } from './achievements.js';
 import { initTerminal } from './terminal.js';
 import { initMeta } from './meta.js';
+import { initPortrait } from './portrait.js';
+import { initWidgets } from './widgets.js';
 
 const root = document.documentElement;
 root.classList.add('booted');
@@ -64,16 +66,16 @@ initSettings();      /* theme before first paint-ish */
 initNav();
 initHero();
 initTyping();
-initReveal(', .lanyard, .book-stage, .chalk-stage, .globe-stage, .envelope-stage');
+initReveal(', .lanyard, .book-stage, .chalk-stage, .globe-stage, .envelope-stage, .desk-card, .guestbook-wall');
 
 const chunks = [
-    () => { initSky(); initRibbons(); },
+    () => { initSky(); initRibbons(); initPortrait(); },
     () => { initDepth(); initCountUps(); initTilt('.journey-box'); initMagnetic(); },
     () => { initTrail(); initTaps(); initParty(); initBats(); initKuromi(); },
     () => initThreeD(),
     () => initScrollFx(),
     () => { initPet(); initGame(); },
-    () => { initPlayground(); const book = initStickers(); on('stickers-open', () => book.open()); },
+    () => { initPlayground(); initWidgets(); const book = initStickers(); on('stickers-open', () => book.open()); },
     () => { initAchievements(); initTerminal(); },
     () => initMeta()
 ];

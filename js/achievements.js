@@ -16,7 +16,10 @@ export const LIST = [
     ['popper', 'popped 10 trinkets', ':boom:', 'click the 3D hero trinkets'],
     ['rightclick', 'right-clicked', ':mouse:', 'right-click anywhere'],
     ['comeback', 'came back after leaving the tab', ':plead:', 'switch tabs and return'],
-    ['stickers', 'found every sticker', ':book:', 'look closely around the page']
+    ['stickers', 'found every sticker', ':book:', 'look closely around the page'],
+    ['portrait', 'poked aiman\'s card', ':heart:', 'click aiman\'s portrait card'],
+    ['fortune', 'drew a fortune', ':moon:', 'draw a daily pookie fortune'],
+    ['guestbook', 'pinned a note', ':pen:', 'leave a note on aiman\'s wall']
 ];
 export const ach = { got: new Set(store.get('ach', [])) };
 
@@ -61,6 +64,9 @@ export function initAchievements() {
     on('right-click', () => unlock('rightclick'));
     on('comeback', () => unlock('comeback'));
     on('all-stickers', () => unlock('stickers'));
+    on('portrait-sparkle', () => unlock('portrait'));
+    on('fortune-drawn', () => unlock('fortune'));
+    on('guestbook-signed', () => unlock('guestbook'));
     const { h } = pkTime();
     if (h >= 22 || h < 5) setTimeout(() => unlock('night'), 4000);
 

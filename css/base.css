@@ -152,13 +152,14 @@ code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; color: v
 }
 
 .button {
+    position: relative; overflow: hidden;
     display: inline-block; margin-top: 28px; padding: 14px 30px;
     background: linear-gradient(100deg, #7a33ad, #a95bd6);
     color: #fff; border-radius: 30px; font-weight: 600; cursor: pointer;
-    box-shadow: 0 5px 25px #a75ce044;
-    transition: background .3s, color .3s, box-shadow .3s;
+    box-shadow: 0 5px 25px #a75ce044, inset 0 1px 0 rgba(255, 255, 255, .22);
+    transition: background .3s, color .3s, box-shadow .3s, transform .25s;
 }
-.button:hover { background: linear-gradient(100deg, #c17be9, #ff9acb); color: #190e25; }
+.button:hover { background: linear-gradient(100deg, #c17be9, #ff9acb); color: #190e25; transform: translateY(-2px); }
 .button.ghost { background: transparent; border: 1px solid var(--lavender); color: var(--lavender); }
 .button.ghost:hover { background: var(--lavender); color: var(--on-accent); }
 
@@ -182,7 +183,8 @@ section { padding: 90px 10%; position: relative; }
 .about-box {
     max-width: 850px; margin: auto; padding: 40px;
     background: var(--surface); border: 1px solid var(--line); border-radius: 25px;
-    text-align: center; position: relative; box-shadow: 0 15px 50px #00000033;
+    text-align: center; position: relative;
+    box-shadow: 0 15px 50px #00000033, inset 0 1px 0 rgba(255, 255, 255, .09);
 }
 .about-box::before {
     content: "ABOUT ME ♡"; position: absolute; top: -14px; left: 35px; padding: 5px 16px;
